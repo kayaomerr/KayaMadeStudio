@@ -350,34 +350,78 @@ const Card: React.FC<{ children: React.ReactNode; delay?: number; style?: React.
   );
 };
 
-const Row: React.FC<{ icon: string; label: string; value: string; accent: string; big?: boolean }> = ({
-  icon,
-  label,
-  value,
-  accent,
-  big,
-}) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
-    <div
-      style={{
-        width: 110,
-        height: 110,
-        flexShrink: 0,
-        borderRadius: 32,
-        background: `${accent}18`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Icon name={icon} size={64} color={accent} />
+// ---------- Metin sığdırma ----------
+// Alıcının yazdığı metin uzunluğu belirsiz; yazı boyutu gerçek ölçüme göre küçültülür.
+let measureCtx: CanvasRenderingContext2D | null = null;
+const textWidth = (text: string, size: number, weight: number, family: string, letterSpacing = 0) => {
+  if (typeof document === "undefined") return text.length * size * 0.6;
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  if (!measureCtx) return text.length * size * 0.6;
+  measureCtx.font = `${weight} ${size}px ${family}`;
+  return measureCtx.measureText(text).width + letterSpacing * text.length;
+};
+
+/** Tek satıra sığacak en büyük yazı boyutu (min ile sınırlı). */
+const fitOneLine = (
+  text: string,
+  opts: { max: number; min: number; width: number; weight: number; family?: string; letterSpacing?: number },
+) => {
+  const w = textWidth(text, opts.max, opts.weight, opts.family ?? FONT, opts.letterSpacing);
+  return Math.max(opts.min, Math.min(opts.max, Math.floor((opts.max * opts.width) / Math.max(1, w))));
+};
+
+/** En fazla `lines` satır sürecek şekilde küçültür (kaba tahmin: toplam genişlik / satır genişliği). */
+const fitLines = (text: string, opts: { max: number; min: number; width: number; weight: number; lines: number }) => {
+  const w = textWidth(text, opts.max, opts.weight, FONT) * 1.12; // kelime sarma payı
+  const ratio = (opts.lines * opts.width) / Math.max(1, w);
+  return ratio >= 1 ? opts.max : Math.max(opts.min, Math.floor(opts.max * Math.sqrt(ratio)));
+};
+
+const Row: React.FC<{
+  icon: string;
+  label: string;
+  value: string;
+  accent: string;
+  big?: boolean;
+  oneLine?: boolean;
+}> = ({ icon, label, value, accent, big, oneLine }) => {
+  const base = big ? 84 : 46;
+  const size = oneLine
+    ? fitOneLine(value, { max: base, min: 28, width: 640, weight: 900 })
+    : fitLines(value, { max: base, min: 34, width: 640, weight: 900, lines: 3 });
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
+      <div
+        style={{
+          width: 110,
+          height: 110,
+          flexShrink: 0,
+          borderRadius: 32,
+          background: `${accent}18`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Icon name={icon} size={64} color={accent} />
+      </div>
+      <div>
+        <div style={{ fontSize: 30, fontWeight: 700, color: T.soft, letterSpacing: 1 }}>{label}</div>
+        <div
+          style={{
+            fontSize: size,
+            fontWeight: 900,
+            color: T.ink,
+            lineHeight: 1.15,
+            wordBreak: oneLine ? "break-all" : "normal",
+          }}
+        >
+          {value}
+        </div>
+      </div>
     </div>
-    <div>
-      <div style={{ fontSize: 30, fontWeight: 700, color: T.soft, letterSpacing: 1 }}>{label}</div>
-      <div style={{ fontSize: big ? 84 : 46, fontWeight: 900, color: T.ink, lineHeight: 1.15 }}>{value}</div>
-    </div>
-  </div>
-);
+  );
+};
 
 const SceneFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { opacity, y } = useSceneIO();
@@ -432,7 +476,15 @@ const WelcomeScene: React.FC<CheckinProps> = (p) => {
       </div>
       <div style={{ textAlign: "center" }}>
         <div style={{ fontSize: 48, fontWeight: 700, color: T.soft }}>{p.labels.welcome}</div>
-        <div style={{ fontSize: 104, fontWeight: 900, color: T.ink, lineHeight: 1.05, marginTop: 12 }}>
+        <div
+          style={{
+            fontSize: fitLines(p.propertyName, { max: 104, min: 60, width: 900, weight: 900, lines: 3 }),
+            fontWeight: 900,
+            color: T.ink,
+            lineHeight: 1.05,
+            marginTop: 12,
+          }}
+        >
           {p.propertyName}
         </div>
         <div style={{ fontSize: 44, fontWeight: 700, color: p.accent, marginTop: 24 }}>
@@ -505,11 +557,20 @@ const WifiScene: React.FC<CheckinProps> = (p) => {
   const { f } = useSceneIO();
   const typed = Math.floor(interpolate(f, [30, 75], [0, p.wifiPassword.length], clamp));
   const caret = Math.floor(f / 10) % 2 === 0 && typed < p.wifiPassword.length;
+  // Şifre asla satıra bölünmesin: misafir tireyi/boşluğu yanlış okuyabilir.
+  const pwSize = fitOneLine(p.wifiPassword + "|", {
+    max: 66,
+    min: 26,
+    width: 700,
+    weight: 900,
+    family: "monospace",
+    letterSpacing: 2,
+  });
   return (
     <SceneFrame>
       <Header icon="wifi" title={p.labels.wifi} accent={p.accent} step={3} stepLabel={p.labels.step} />
       <Card style={{ display: "flex", flexDirection: "column", gap: 50 }}>
-        <Row icon="wifi" label={p.labels.network} value={p.wifiName} accent={p.accent} />
+        <Row icon="wifi" label={p.labels.network} value={p.wifiName} accent={p.accent} oneLine />
         <div style={{ height: 2, background: T.line }} />
         <div>
           <div style={{ fontSize: 30, fontWeight: 700, color: T.soft, letterSpacing: 1 }}>{p.labels.password}</div>
@@ -519,10 +580,12 @@ const WifiScene: React.FC<CheckinProps> = (p) => {
               padding: "30px 40px",
               borderRadius: 28,
               background: T.bg,
-              fontSize: 66,
+              fontSize: pwSize,
               fontWeight: 900,
               color: T.ink,
               fontFamily: "monospace",
+              whiteSpace: pwSize > 26 ? "nowrap" : "normal",
+              wordBreak: "break-all",
               letterSpacing: 2,
             }}
           >
@@ -537,6 +600,11 @@ const WifiScene: React.FC<CheckinProps> = (p) => {
 
 const RulesScene: React.FC<CheckinProps> = (p) => {
   const { f, fps } = useSceneIO();
+  // Kartlar aynı yazı boyutunu kullansın: en uzun kurala göre.
+  const ruleSize = Math.min(
+    40,
+    ...p.rules.map((r) => fitLines(r.text, { max: 40, min: 30, width: 330, weight: 800, lines: 3 })),
+  );
   return (
     <SceneFrame>
       <Header icon="house" title={p.labels.rules} accent={p.accent} step={4} stepLabel={p.labels.step} />
@@ -560,7 +628,15 @@ const RulesScene: React.FC<CheckinProps> = (p) => {
               }}
             >
               <Icon name={r.icon} size={100} color={p.accent} />
-              <div style={{ fontSize: 40, fontWeight: 800, color: T.ink, textAlign: "center", lineHeight: 1.2 }}>
+              <div
+                style={{
+                  fontSize: ruleSize,
+                  fontWeight: 800,
+                  color: T.ink,
+                  textAlign: "center",
+                  lineHeight: 1.2,
+                }}
+              >
                 {r.text}
               </div>
             </div>
@@ -600,7 +676,15 @@ const CheckOutScene: React.FC<CheckinProps> = (p) => {
                   <Icon name="check" size={46} color="#fff" />
                 </div>
               </div>
-              <div style={{ fontSize: 42, fontWeight: 700, color: T.ink }}>{s}</div>
+              <div
+                style={{
+                  fontSize: fitLines(s, { max: 42, min: 32, width: 700, weight: 700, lines: 2 }),
+                  fontWeight: 700,
+                  color: T.ink,
+                }}
+              >
+                {s}
+              </div>
             </div>
           );
         })}

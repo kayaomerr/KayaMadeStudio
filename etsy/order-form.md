@@ -23,7 +23,7 @@ You'll receive your MP4 within 48 hours, plus one free round of edits.
 10. Network name:
 11. Password:
 
-**House rules** (up to 4, short)
+**House rules** (up to 4, ideally under 60 characters each)
 12.
 13.
 14.
@@ -31,7 +31,7 @@ You'll receive your MP4 within 48 hours, plus one free round of edits.
 
 **Check-out**
 16. Check-out time:
-17. Check-out steps (up to 4, short):
+17. Check-out steps (up to 4, ideally under 50 characters each):
 
 **Contact**
 18. Phone number guests can text:

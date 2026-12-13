@@ -1,6 +1,7 @@
 // Etsy siparişinden kişiye özel Airbnb check-in videosu üretir.
 // Kullanım: npm run order:airbnb -- orders/<sipariş>.json
 // Çıktı:    out/orders/<orderId>.mp4
+// JSON'dan sonraki ek argümanlar remotion render'a aynen geçer (ör. --browser-executable=...).
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
@@ -85,7 +86,7 @@ mkdirSync("out/orders", { recursive: true });
 const propsFile = join("out/orders", `${id}.props.json`);
 writeFileSync(propsFile, JSON.stringify(props, null, 2));
 const outFile = join("out/orders", `${id}.mp4`);
-execFileSync("npx", ["remotion", "render", "AirbnbCheckin", outFile, `--props=${propsFile}`, "--log=error"], {
+execFileSync("npx", ["remotion", "render", "AirbnbCheckin", outFile, `--props=${propsFile}`, "--log=error", ...process.argv.slice(3)], {
   stdio: "inherit",
 });
 console.log(`Hazır: ${outFile}`);
