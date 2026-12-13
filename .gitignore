@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Render çıktıları
+out
+
+# Etsy siparişleri: alıcıların adres, kapı şifresi ve Wi-Fi bilgileri. Asla commit etme.
+orders/*
+!orders/example.json
+public/orders

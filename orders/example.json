@@ -1,0 +1,19 @@
+{
+  "orderId": "example",
+  "propertyName": "Blue Door Bungalow",
+  "city": "Savannah, GA",
+  "hostName": "Jenna",
+  "photo": "",
+  "address": "18 W Jones St, Savannah",
+  "parking": "Street parking is free after 6 PM",
+  "checkInTime": "4:00 PM",
+  "lockboxCode": "7390",
+  "keyNote": "Keypad is on the blue front door",
+  "wifiName": "BlueDoor_Guest",
+  "wifiPassword": "sunnyporch88",
+  "rules": ["No smoking anywhere", "Quiet hours after 10 PM", "Shoes off inside, please", "Max 4 guests"],
+  "checkOutTime": "10:00 AM",
+  "checkOutSteps": ["Start the dishwasher", "Trash to the bin outside", "Lock the front door"],
+  "hostPhone": "+1 (912) 555-0187",
+  "accent": "Ocean Blue"
+}
