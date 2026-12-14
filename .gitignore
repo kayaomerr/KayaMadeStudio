@@ -20,3 +20,12 @@ products/restaurant-menu-video/orders/*
 public/restaurant-menu-video/orders
 products/restaurant-menu-video/delivered
 products/restaurant-menu-video/listing/media
+
+# --- Baby Announcement / Gender Reveal Video ---
+# Siparişler: alıcıların adları, ultrason fotoğrafları ve bebeğin cinsiyeti. Asla commit etme.
+products/baby-announcement-video/orders/*
+!products/baby-announcement-video/orders/example.json
+public/baby-announcement-video/orders
+products/baby-announcement-video/delivered
+products/baby-announcement-video/samples
+products/baby-announcement-video/listing/media

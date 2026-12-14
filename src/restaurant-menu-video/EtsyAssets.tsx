@@ -15,6 +15,7 @@ import {
 import {
   Brand,
   C,
+  Center,
   clamp,
   Em,
   Eyebrow,
@@ -22,6 +23,9 @@ import {
   KMark,
   Note,
   Paper,
+  Pill,
+  Pointer,
+  Sub,
   Tape,
 } from "../lib/brand";
 import { SANS, SERIF } from "../theme";
@@ -91,48 +95,12 @@ const TV: React.FC<{
   );
 };
 
-const Sub: React.FC<{
-  children: React.ReactNode;
-  style?: React.CSSProperties;
-}> = ({ children, style }) => (
-  <div
-    style={{
-      fontFamily: SANS,
-      fontSize: 36,
-      lineHeight: 1.4,
-      color: C.soft,
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
-
-const Center: React.FC<{ top: number; children: React.ReactNode }> = ({
-  top,
-  children,
-}) => (
-  <div
-    style={{
-      position: "absolute",
-      top,
-      width: "100%",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      textAlign: "center",
-    }}
-  >
-    {children}
-  </div>
-);
-
 // ---------- 1. Kapak ----------
 const Cover: React.FC = () => (
   <AbsoluteFill>
     <Paper />
     <Brand style={{ left: 110, top: 96 }} />
-    <Center top={236}>
+    <Center top={200}>
       <Eyebrow size={26}>For cafés, bakeries & restaurants</Eyebrow>
       <Headline size={124} style={{ marginTop: 26, whiteSpace: "nowrap" }}>
         Digital <Em>Menu Board</Em> Video
@@ -140,10 +108,22 @@ const Cover: React.FC = () => (
       <Sub style={{ marginTop: 22 }}>
         Your menu, prices & photos, looping on your TV.
       </Sub>
+      <Pill style={{ marginTop: 34 }}>
+        1 menu screen included · add up to 2 more
+      </Pill>
     </Center>
-    <TV width={1420} frame={peak(0)} style={{ left: 290, top: 560 }} />
-    <Tape w={190} h={50} rotate={-6} style={{ left: 250, top: 540 }} />
-    <Tape w={190} h={50} rotate={5} style={{ left: 1560, top: 540 }} />
+    {/* Kapak 19 $'lık tek ekranlı sürümü gösterir: sayaç ve ilerleme çizgisi yok. */}
+    <TV
+      width={1340}
+      frame={peak(0)}
+      props={{
+        ...defaultMenuProps,
+        screens: defaultMenuProps.screens.slice(0, 1),
+      }}
+      style={{ left: 330, top: 630 }}
+    />
+    <Tape w={180} h={48} rotate={-6} style={{ left: 295, top: 612 }} />
+    <Tape w={180} h={48} rotate={5} style={{ left: 1525, top: 612 }} />
     <Note size={50} rotate={-3} style={{ left: 1290, top: 1395 }}>
       custom MP4 · made for your café
     </Note>
@@ -157,10 +137,20 @@ const Screens: React.FC = () => (
     <Paper />
     <Brand style={{ left: 110, top: 96 }} />
     <Center top={230}>
-      <Eyebrow>What your guests see</Eyebrow>
+      <Eyebrow>What your customers see</Eyebrow>
       <Headline size={104} style={{ marginTop: 22 }}>
         One menu, <Em>three</Em> screens
       </Headline>
+      <Pill
+        size={22}
+        style={{
+          marginTop: 30,
+          textTransform: "none",
+          letterSpacing: "0.04em",
+        }}
+      >
+        3-screen example · extra screens available at checkout
+      </Pill>
     </Center>
     {SCREEN_NAMES.map((name, i) => {
       const left = 130 + i * 600;
@@ -379,47 +369,6 @@ const Colors: React.FC = () => (
     </Note>
   </AbsoluteFill>
 );
-
-// Elle çizilmiş ok: from'dan to'ya kavisli çizgi, bend kavisin yana sapması (px).
-const Pointer: React.FC<{
-  from: [number, number];
-  to: [number, number];
-  bend: number;
-}> = ({ from: [x1, y1], to: [x2, y2], bend }) => {
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  const len = Math.hypot(x2 - x1, y2 - y1);
-  const cx = mx + (-(y2 - y1) / len) * bend;
-  const cy = my + ((x2 - x1) / len) * bend;
-  const ang = (Math.atan2(y2 - cy, x2 - cx) * 180) / Math.PI;
-  const stroke = {
-    fill: "none",
-    stroke: C.ink,
-    strokeWidth: 3.2,
-    strokeLinecap: "round",
-  } as const;
-  return (
-    <svg
-      width={W}
-      height={H}
-      style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
-    >
-      {/* Açık renkli kenar: ok koyu TV ekranının üstünde de görünür */}
-      {[{ ...stroke, stroke: C.paperLight, strokeWidth: 9 }, stroke].map(
-        (st, i) => (
-          <g key={i}>
-            <path d={`M${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`} {...st} />
-            <path
-              d="M0 0 L-22 -11 M0 0 L-20 12"
-              {...st}
-              transform={`translate(${x2} ${y2}) rotate(${ang})`}
-            />
-          </g>
-        ),
-      )}
-    </svg>
-  );
-};
 
 // ---------- 5. Kişiselleştirme ----------
 // TV 1500 px: menü videosu yaklaşık 0,76 ölçekte. Oklar videodaki öğelerin yerini gösterir.

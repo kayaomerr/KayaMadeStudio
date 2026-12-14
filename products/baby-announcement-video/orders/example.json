@@ -1,0 +1,13 @@
+{
+  "orderId": "example",
+  "type": "reveal",
+  "gender": "boy",
+  "babyName": "Baby Rodriguez",
+  "parents": "Sofia & Daniel",
+  "dueDate": "August 2027",
+  "headline": "",
+  "photo": "",
+  "sibling": "Promoted to big sister: Mia",
+  "theme": "sky",
+  "music": true
+}

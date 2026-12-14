@@ -1,3 +1,5 @@
+import { BabyEtsyComposition } from "./baby-announcement-video/EtsyAssets";
+import { BabyComposition } from "./baby-announcement-video/BabyVideo";
 import { CheckinComposition } from "./airbnb-welcome-video/CheckinVideo";
 import { EtsyAssetsComposition } from "./airbnb-welcome-video/EtsyAssets";
 import { MenuEtsyComposition } from "./restaurant-menu-video/EtsyAssets";
@@ -10,6 +12,8 @@ export const RemotionRoot: React.FC = () => {
       <EtsyAssetsComposition />
       <MenuComposition />
       <MenuEtsyComposition />
+      <BabyComposition />
+      <BabyEtsyComposition />
     </>
   );
 };

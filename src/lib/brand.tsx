@@ -225,3 +225,106 @@ export const Headline: React.FC<{
 export const Em: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <span style={{ fontStyle: "italic", fontWeight: 400 }}>{children}</span>
 );
+
+export const Sub: React.FC<{
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+}> = ({ children, style }) => (
+  <div
+    style={{
+      fontFamily: SANS,
+      fontSize: 36,
+      lineHeight: 1.4,
+      color: C.soft,
+      ...style,
+    }}
+  >
+    {children}
+  </div>
+);
+
+// Koyu zeminli, büyük harfli bilgi etiketi: alıcının yanlış anlamaması gereken bilgiler için.
+export const Pill: React.FC<{
+  children: React.ReactNode;
+  size?: number;
+  style?: React.CSSProperties;
+}> = ({ children, size = 26, style }) => (
+  <div
+    style={{
+      display: "inline-block",
+      fontFamily: SANS,
+      fontWeight: 600,
+      fontSize: size,
+      letterSpacing: "0.16em",
+      textTransform: "uppercase",
+      color: C.paperLight,
+      background: C.ink,
+      padding: `${size * 0.55}px ${size * 1.1}px ${size * 0.5}px`,
+      borderRadius: 999,
+      whiteSpace: "nowrap",
+      ...style,
+    }}
+  >
+    {children}
+  </div>
+);
+
+export const Center: React.FC<{ top: number; children: React.ReactNode }> = ({
+  top,
+  children,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      top,
+      width: "100%",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      textAlign: "center",
+    }}
+  >
+    {children}
+  </div>
+);
+
+// Elle çizilmiş ok: from'dan to'ya kavisli çizgi, bend kavisin yana sapması (px).
+export const Pointer: React.FC<{
+  from: [number, number];
+  to: [number, number];
+  bend: number;
+}> = ({ from: [x1, y1], to: [x2, y2], bend }) => {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const cx = mx + (-(y2 - y1) / len) * bend;
+  const cy = my + ((x2 - x1) / len) * bend;
+  const ang = (Math.atan2(y2 - cy, x2 - cx) * 180) / Math.PI;
+  const stroke = {
+    fill: "none",
+    stroke: C.ink,
+    strokeWidth: 3.2,
+    strokeLinecap: "round",
+  } as const;
+  return (
+    <svg
+      width={1}
+      height={1}
+      style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
+    >
+      {/* Açık renkli kenar: ok koyu TV ekranının üstünde de görünür */}
+      {[{ ...stroke, stroke: C.paperLight, strokeWidth: 9 }, stroke].map(
+        (st, i) => (
+          <g key={i}>
+            <path d={`M${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`} {...st} />
+            <path
+              d="M0 0 L-22 -11 M0 0 L-20 12"
+              {...st}
+              transform={`translate(${x2} ${y2}) rotate(${ang})`}
+            />
+          </g>
+        ),
+      )}
+    </svg>
+  );
+};
