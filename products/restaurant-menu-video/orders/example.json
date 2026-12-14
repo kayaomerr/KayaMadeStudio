@@ -1,0 +1,11 @@
+{
+  "orderId": "example",
+  "businessName": "Little Fern Coffee",
+  "tagline": "Specialty coffee · Baked every morning",
+  "logo": "",
+  "accent": "Gold",
+  "currency": "$",
+  "note": "Oat, almond & soy milk +0.75 · Extra shot +1.00",
+  "priceLabel": "Only",
+  "menu": "example-menu.txt"
+}

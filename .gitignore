@@ -12,3 +12,11 @@ public/airbnb-welcome-video/orders
 # Üretilen dosyalar (komutla yeniden oluşturulur)
 products/airbnb-welcome-video/delivered
 products/airbnb-welcome-video/listing/media
+
+# --- Restaurant Menu Video ---
+products/restaurant-menu-video/orders/*
+!products/restaurant-menu-video/orders/example.json
+!products/restaurant-menu-video/orders/example-menu.txt
+public/restaurant-menu-video/orders
+products/restaurant-menu-video/delivered
+products/restaurant-menu-video/listing/media

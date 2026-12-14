@@ -1,0 +1,28 @@
+// Alıcının menüsü. Biçim için scripts/restaurant-menu-video/order.mjs başındaki açıklamaya bak.
+## Coffee | photo: ../../../public/restaurant-menu-video/samples/cappuccino.jpg
+* Most loved | House Cappuccino | Our signature blend, silky foam | $4.25
+Espresso | Double shot, house blend | 3.00
+Americano | Espresso & hot water | 3.50
+Cappuccino | Espresso, milk & foam | 4.25
+Flat White | Velvety microfoam | 4.50
+Caffè Latte | Smooth & milky | 4.50
+Mocha | Dark chocolate & espresso | 5.00
+Cold Brew (New) | Steeped for 18 hours | 4.75
+
+## Tea & More | photo: ../../../public/restaurant-menu-video/samples/matcha.jpg
+* Barista's pick | Matcha Latte | Ceremonial grade, oat milk | 5.25
+Chai Latte | Spiced black tea & milk | 4.50
+Matcha Latte | Ceremonial grade | 5.25
+Iced Latte | Double shot over ice | 4.75
+Hot Chocolate | With whipped cream | 4.25
+English Breakfast | Loose leaf pot | 3.25
+Fresh Lemonade (Seasonal) | Mint & lime | 4.00
+
+## Bakery | photo: ../../../public/restaurant-menu-video/samples/croissant.jpg
+* Fresh at 7 am | Butter Croissant | Baked in-house every morning | 3.50
+Butter Croissant | Flaky, French butter | 3.50
+Almond Croissant | Frangipane & toasted almonds | 4.25
+Cinnamon Roll | Cream cheese glaze | 4.50
+Chocolate Cake | Slice, dark ganache | 5.50
+Banana Bread | With salted butter | 3.75
+Avocado Toast (Vegan) | Sourdough, chili flakes, lime | 9.50
