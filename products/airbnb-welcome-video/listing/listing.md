@@ -42,12 +42,20 @@ OPTIONS
 Please note: this is a digital product, nothing physical will be shipped.
 
 ## Ürün görselleri ve önizleme videosu
-1. Kapak: telefon ekranında karşılama sahnesi + "Personalized Check-in Video" yazısı
-2. Sahneleri yan yana gösteren 7'li bir şerit
-3. "How it works" (3 adım)
-4. Renk seçenekleri (5 renk)
-5. Dil seçenekleri
-- Önizleme videosu: `npm run airbnb:etsy` → `listing/media/etsy-preview.mp4` (12 sn)
+Hepsi `npm run airbnb:etsy` ile `listing/media/` klasörüne üretilir. Etsy'ye bu sırayla yükle.
+Her görselin Etsy'deki "Alt text" kutusuna yanındaki metni yapıştır (arama ve erişilebilirlik için).
+
+| # | Dosya | Alt text |
+|---|---|---|
+| 1 | `airbnb-welcome-video-1-cover.png` | Personalized Airbnb welcome video template on a phone showing check-in time and door code |
+| 2 | `airbnb-welcome-video-2-what-guests-see.png` | Seven screens of an Airbnb check-in video: welcome, directions, check-in, Wi-Fi, house rules, check-out, contact |
+| 3 | `airbnb-welcome-video-3-how-it-works.png` | How the custom Airbnb welcome video works: order, fill a short form, get your MP4 in 48 hours |
+| 4 | `airbnb-welcome-video-4-color-options.png` | Vacation rental welcome video in five colors: terracotta, sage, ocean blue, charcoal, blush |
+| 5 | `airbnb-welcome-video-5-languages.png` | Airbnb host welcome video in English, Spanish, French, German and Turkish |
+| Video | `airbnb-welcome-video-preview.mp4` | 12 sn, 2. sıraya koy |
+
+Kapakta önemli her şey ortadaki kare alanda: Etsy küçük resmi kareye kırpınca yazı kesilmez.
+"Adjust thumbnails" ekranında kareyi ortala.
 
 ## Fiyat (tahmin, test edilmeli)
 - Giriş fiyatı: 19-24 $ arası, ilk yorumları toplamak için

@@ -24,3 +24,35 @@ export const fontsLoaded = Promise.all([
     unicodeRange: LATIN_EXT,
   }),
 ]);
+
+// Etsy tanıtım görselleri için editoryal yazı tipleri (hepsi OFL lisanslı, public/fonts içinde).
+export const SERIF = "Playfair Display";
+export const SANS = "Inter";
+export const HAND = "Caveat";
+
+const face = (family: string, file: string, weight: string, style: "normal" | "italic" = "normal") =>
+  [
+    ["latin", LATIN],
+    ["latin-ext", LATIN_EXT],
+  ].map(([sub, range]) =>
+    loadFont({
+      family,
+      url: staticFile(`fonts/${file}-${sub}-${weight}-${style}.woff2`),
+      weight,
+      style,
+      unicodeRange: range,
+    }),
+  );
+
+export const editorialFontsLoaded = Promise.all([
+  ...face(SERIF, "playfair-display", "400"),
+  ...face(SERIF, "playfair-display", "500"),
+  ...face(SERIF, "playfair-display", "600"),
+  ...face(SERIF, "playfair-display", "400", "italic"),
+  ...face(SERIF, "playfair-display", "500", "italic"),
+  ...face(SANS, "inter", "400"),
+  ...face(SANS, "inter", "500"),
+  ...face(SANS, "inter", "600"),
+  ...face(SANS, "inter", "700"),
+  ...face(HAND, "caveat", "500"),
+]);
