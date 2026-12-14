@@ -1,14 +1,14 @@
 // Airbnb check-in şablonu için sıcak, sakin lo-fi arka plan müziği sentezler.
 // Tamamen kodla üretilir: dış servis yok, lisans sorunu yok (Etsy'de ticari satış için güvenli).
 //
-//   npm run music:airbnb   -> public/audio/airbnb/music.wav
+//   npm run airbnb:music   -> public/airbnb-welcome-video/music.wav
 //
 // 120 BPM, 1 ölçü = 2 sn. Şablonda her sahne 4 sn = 2 ölçü, akorlar sahne geçişlerinde değişir.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const ROOT = path.resolve(import.meta.dirname, "..");
-const OUT = path.join(ROOT, "public/audio/airbnb/music.wav");
+const ROOT = path.resolve(import.meta.dirname, "../..");
+const OUT = path.join(ROOT, "public/airbnb-welcome-video/music.wav");
 const SR = 44100;
 const BPM = 120;
 const BEAT = 60 / BPM;

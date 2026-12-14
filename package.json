@@ -31,10 +31,10 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "render:airbnb": "remotion render AirbnbCheckin out/airbnb-checkin.mp4",
-    "order:airbnb": "node scripts/render-airbnb-order.mjs",
-    "music:airbnb": "node scripts/synth-airbnb-music.mjs",
-    "etsy:airbnb": "remotion render AirbnbEtsyPreview out/etsy/etsy-preview.mp4 && for id in 1Cover 2Scenes 3HowItWorks 4Colors 5Languages; do remotion still AirbnbEtsy$id out/etsy/$id.png; done"
+    "airbnb:order": "node scripts/airbnb-welcome-video/order.mjs",
+    "airbnb:etsy": "remotion render AirbnbEtsyPreview products/airbnb-welcome-video/listing/media/etsy-preview.mp4 && for id in 1Cover 2Scenes 3HowItWorks 4Colors 5Languages; do remotion still AirbnbEtsy$id products/airbnb-welcome-video/listing/media/$id.png; done",
+    "airbnb:sample": "remotion render AirbnbCheckin products/airbnb-welcome-video/delivered/sample.mp4",
+    "airbnb:music": "node scripts/airbnb-welcome-video/music.mjs"
   },
   "allowScripts": {
     "esbuild": false

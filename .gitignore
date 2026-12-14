@@ -2,11 +2,13 @@ node_modules
 dist
 .DS_Store
 .env
-
-# Render çıktıları
 out
 
-# Etsy siparişleri: alıcıların adres, kapı şifresi ve Wi-Fi bilgileri. Asla commit etme.
-orders/*
-!orders/example.json
-public/orders
+# --- Airbnb Welcome Video ---
+# Siparişler: alıcıların adres, kapı şifresi ve Wi-Fi bilgileri. Asla commit etme.
+products/airbnb-welcome-video/orders/*
+!products/airbnb-welcome-video/orders/example.json
+public/airbnb-welcome-video/orders
+# Üretilen dosyalar (komutla yeniden oluşturulur)
+products/airbnb-welcome-video/delivered
+products/airbnb-welcome-video/listing/media

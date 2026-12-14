@@ -1,14 +1,15 @@
-// Etsy siparişinden kişiye özel Airbnb check-in videosu üretir.
-// Kullanım: npm run order:airbnb -- orders/<sipariş>.json
-// Çıktı:    out/orders/<orderId>.mp4
+// Etsy siparişinden kişiye özel Airbnb Welcome Video üretir.
+// Kullanım: npm run airbnb:order -- products/airbnb-welcome-video/orders/<sipariş>.json
+// Çıktı:    products/airbnb-welcome-video/delivered/<orderId>.mp4
+// "photo" alanı, sipariş JSON'unun bulunduğu klasöre göre okunur.
 // JSON'dan sonraki ek argümanlar remotion render'a aynen geçer (ör. --browser-executable=...).
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { dirname, extname, join, resolve } from "node:path";
 
 const file = process.argv[2];
 if (!file) {
-  console.error("Kullanım: npm run order:airbnb -- orders/<sipariş>.json");
+  console.error("Kullanım: npm run airbnb:order -- products/airbnb-welcome-video/orders/<sipariş>.json");
   process.exit(1);
 }
 const order = JSON.parse(readFileSync(file, "utf8"));
@@ -27,7 +28,7 @@ const accent = (() => {
   return COLORS[a.toLowerCase()] || COLORS.terracotta;
 })();
 
-const LABELS = JSON.parse(readFileSync("src/airbnb/labels.json", "utf8"));
+const LABELS = JSON.parse(readFileSync("src/airbnb-welcome-video/labels.json", "utf8"));
 const lang = String(order.language || "en").slice(0, 2).toLowerCase();
 const labels = LABELS[lang] || LABELS.en;
 
@@ -49,10 +50,10 @@ const rules = (order.rules || [])
 
 let heroPhoto = "";
 if (order.photo) {
-  const src = resolve(order.photo);
+  const src = resolve(dirname(file), order.photo);
   if (!existsSync(src)) throw new Error(`Fotoğraf bulunamadı: ${src}`);
-  mkdirSync("public/orders", { recursive: true });
-  heroPhoto = `orders/${id}${extname(src).toLowerCase()}`;
+  mkdirSync("public/airbnb-welcome-video/orders", { recursive: true });
+  heroPhoto = `airbnb-welcome-video/orders/${id}${extname(src).toLowerCase()}`;
   copyFileSync(src, join("public", heroPhoto));
 }
 
@@ -82,10 +83,11 @@ if (missing.length) {
   for (const [k] of missing) props[k] = "";
 }
 
-mkdirSync("out/orders", { recursive: true });
-const propsFile = join("out/orders", `${id}.props.json`);
+const OUT = "products/airbnb-welcome-video/delivered";
+mkdirSync(OUT, { recursive: true });
+const propsFile = join(OUT, `${id}.props.json`);
 writeFileSync(propsFile, JSON.stringify(props, null, 2));
-const outFile = join("out/orders", `${id}.mp4`);
+const outFile = join(OUT, `${id}.mp4`);
 execFileSync("npx", ["remotion", "render", "AirbnbCheckin", outFile, `--props=${propsFile}`, "--log=error", ...process.argv.slice(3)], {
   stdio: "inherit",
 });

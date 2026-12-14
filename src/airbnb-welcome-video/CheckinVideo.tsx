@@ -726,7 +726,7 @@ export const CheckinVideo: React.FC<CheckinProps> = (props) => (
     <Progress accent={props.accent} />
     {props.music && (
       <Audio
-        src={staticFile("audio/airbnb/music.wav")}
+        src={staticFile("airbnb-welcome-video/music.wav")}
         volume={(f) => props.musicVolume * interpolate(f, [0, 6, DURATION - 30, DURATION - 2], [0, 1, 1, 0], clamp)}
       />
     )}

@@ -47,7 +47,7 @@ Please note: this is a digital product, nothing physical will be shipped.
 3. "How it works" (3 adım)
 4. Renk seçenekleri (5 renk)
 5. Dil seçenekleri
-- Önizleme videosu: `npm run render:airbnb` çıktısı (Etsy ilan videosu 5-15 sn olmalı; kısaltılmış versiyon gerekecek)
+- Önizleme videosu: `npm run airbnb:etsy` → `listing/media/etsy-preview.mp4` (12 sn)
 
 ## Fiyat (tahmin, test edilmeli)
 - Giriş fiyatı: 19-24 $ arası, ilk yorumları toplamak için

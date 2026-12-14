@@ -206,7 +206,7 @@ const EtsyPreview: React.FC = () => {
         </div>
       </AbsoluteFill>
       <Audio
-        src={staticFile("audio/airbnb/music.wav")}
+        src={staticFile("airbnb-welcome-video/music.wav")}
         volume={(fr) =>
           0.6 *
           interpolate(fr, [0, 6, PREVIEW_DURATION - 24, PREVIEW_DURATION - 1], [0, 1, 1, 0], {

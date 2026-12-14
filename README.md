@@ -2,16 +2,18 @@
 
 Etsy'de satılan dijital ürünler. Remotion ile üretilir.
 
-## Airbnb check-in videosu (kişiye özel MP4)
+## Klasör düzeni
 
-| Komut | Ne yapar |
-|---|---|
-| `npm run dev` | Remotion Studio'yu açar |
-| `npm run order:airbnb -- orders/<sipariş>.json` | Siparişten videoyu üretir → `out/orders/<id>.mp4` |
-| `npm run render:airbnb` | Örnek şablonu render eder |
-| `npm run etsy:airbnb` | Etsy önizleme videosu + 5 ürün görseli → `out/etsy/` |
-| `npm run music:airbnb` | Telifsiz arka plan müziğini yeniden sentezler |
+Her ürünün kendi klasörü var: `products/<ürün-adı>/`
 
-- Alıcıya gönderilecek form: `etsy/order-form.md`
-- İlan metni ve etiketler: `etsy/listing.md`
-- Gerçek siparişler `orders/` içinde durur ve git'e girmez.
+| Ürün | Klasör | Durum |
+|---|---|---|
+| Airbnb Welcome Video | [`products/airbnb-welcome-video`](products/airbnb-welcome-video) | Hazır, ilan aşamasında |
+
+Kod tarafı aynı adı kullanır:
+
+- `src/<ürün-adı>/`: video şablonu (Remotion)
+- `scripts/<ürün-adı>/`: sipariş ve müzik komutları
+- `public/<ürün-adı>/`: müzik, sipariş fotoğrafları
+
+Yeni ürün eklerken bu dört klasörü aynı adla aç.
