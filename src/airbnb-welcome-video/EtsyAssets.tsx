@@ -15,7 +15,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { HAND, SANS, SERIF } from "../theme";
+import { SANS, SERIF } from "../theme";
 import {
   CheckinProps,
   CheckinVideo,
@@ -32,224 +32,19 @@ const SILENT: CheckinProps = { ...defaultCheckinProps, music: false };
 const SCENE_PEAK = [70, 75, 80, 95, 70, 95, 60];
 const peak = (i: number) => i * SCENE + SCENE_PEAK[i];
 
-const C = {
-  paper: "#F2EDE4",
-  paperLight: "#F8F4EE",
-  card: "#FBF9F5",
-  ink: "#1C1A18",
-  soft: "#6E675F",
-  hair: "rgba(28,26,24,0.18)",
-  tape: "rgba(226,214,190,0.82)",
-};
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-
-// ---------- Marka ve el yapımı parçalar ----------
-export const KMark: React.FC<{ size: number }> = ({ size }) => (
-  <div
-    style={{
-      width: size,
-      height: size,
-      background: C.ink,
-      borderRadius: size * 0.04,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      fontFamily: SANS,
-      fontWeight: 700,
-      fontSize: size * 0.62,
-      color: C.paperLight,
-      letterSpacing: "-0.02em",
-      lineHeight: 1,
-      paddingTop: size * 0.02,
-      flexShrink: 0,
-    }}
-  >
-    K
-  </div>
-);
-
-const Brand: React.FC<{ size?: number; style?: React.CSSProperties }> = ({
-  size = 64,
-  style,
-}) => (
-  <div
-    style={{
-      position: "absolute",
-      display: "flex",
-      alignItems: "center",
-      gap: size * 0.3,
-      ...style,
-    }}
-  >
-    <KMark size={size} />
-    <div
-      style={{
-        fontFamily: SERIF,
-        fontWeight: 500,
-        fontSize: size * 0.48,
-        color: C.ink,
-        lineHeight: 1,
-      }}
-    >
-      KayaMade Studio
-    </div>
-  </div>
-);
-
-// Kâğıt zemin: hafif ışık, ince gren dokusu, kenarlarda gölge.
-const Paper: React.FC = () => (
-  <AbsoluteFill
-    style={{
-      background: `radial-gradient(ellipse at 50% 40%, ${C.paperLight} 0%, ${C.paper} 70%)`,
-    }}
-  >
-    <svg
-      width="100%"
-      height="100%"
-      style={{ position: "absolute", inset: 0, mixBlendMode: "multiply" }}
-    >
-      <filter id="paper-grain">
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.85"
-          numOctaves={3}
-          stitchTiles="stitch"
-        />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect
-        width="100%"
-        height="100%"
-        filter="url(#paper-grain)"
-        opacity={0.1}
-      />
-    </svg>
-    <AbsoluteFill
-      style={{ boxShadow: "inset 0 0 220px rgba(60,45,30,0.10)" }}
-    />
-  </AbsoluteFill>
-);
-
-// Kenarları yırtık kâğıt bant.
-const Tape: React.FC<{
-  w?: number;
-  h?: number;
-  rotate?: number;
-  style?: React.CSSProperties;
-}> = ({ w = 170, h = 46, rotate = 0, style }) => (
-  <div
-    style={{
-      position: "absolute",
-      width: w,
-      height: h,
-      background: C.tape,
-      transform: `rotate(${rotate}deg)`,
-      clipPath:
-        "polygon(0% 10%, 3% 0%, 6% 6%, 94% 3%, 97% 0%, 100% 12%, 98% 50%, 100% 90%, 96% 100%, 93% 95%, 5% 98%, 2% 100%, 0% 88%, 2% 48%)",
-      boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
-      zIndex: 5,
-      ...style,
-    }}
-  />
-);
-
-// El yazısı not.
-const Note: React.FC<{
-  children: React.ReactNode;
-  size?: number;
-  rotate?: number;
-  style?: React.CSSProperties;
-}> = ({ children, size = 48, rotate = -3, style }) => (
-  <div
-    style={{
-      position: "absolute",
-      fontFamily: HAND,
-      fontWeight: 500,
-      fontSize: size,
-      color: C.ink,
-      lineHeight: 1.05,
-      transform: `rotate(${rotate}deg)`,
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
-
-// Elle çizilmiş kavisli ok. d: SVG yolu, ucun konumu ve yönü head ile verilir.
-const Arrow: React.FC<{
-  w: number;
-  h: number;
-  d: string;
-  head: [number, number, number]; // x, y, açı (derece)
-  style?: React.CSSProperties;
-}> = ({ w, h, d, head: [hx, hy, ha], style }) => (
-  <svg
-    width={w}
-    height={h}
-    style={{ position: "absolute", overflow: "visible", ...style }}
-  >
-    <path
-      d={d}
-      fill="none"
-      stroke={C.ink}
-      strokeWidth={3.2}
-      strokeLinecap="round"
-    />
-    <g transform={`translate(${hx} ${hy}) rotate(${ha})`}>
-      <path
-        d="M0 0 L-22 -11 M0 0 L-20 12"
-        fill="none"
-        stroke={C.ink}
-        strokeWidth={3.2}
-        strokeLinecap="round"
-      />
-    </g>
-  </svg>
-);
-
-const Eyebrow: React.FC<{
-  children: React.ReactNode;
-  size?: number;
-  style?: React.CSSProperties;
-}> = ({ children, size = 24, style }) => (
-  <div
-    style={{
-      fontFamily: SANS,
-      fontWeight: 600,
-      fontSize: size,
-      letterSpacing: "0.24em",
-      textTransform: "uppercase",
-      color: C.soft,
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
-
-const Headline: React.FC<{
-  children: React.ReactNode;
-  size: number;
-  style?: React.CSSProperties;
-}> = ({ children, size, style }) => (
-  <div
-    style={{
-      fontFamily: SERIF,
-      fontWeight: 500,
-      fontSize: size,
-      lineHeight: 1.02,
-      letterSpacing: "-0.015em",
-      color: C.ink,
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
-const Em: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span style={{ fontStyle: "italic", fontWeight: 400 }}>{children}</span>
-);
+import {
+  Arrow,
+  Brand,
+  C,
+  clamp,
+  Em,
+  Eyebrow,
+  Headline,
+  KMark,
+  Note,
+  Paper,
+  Tape,
+} from "../lib/brand";
 
 // ---------- Telefon çerçevesi ----------
 const Phone: React.FC<{
