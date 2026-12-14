@@ -403,7 +403,7 @@ const EtsyPreview: React.FC = () => {
           transform: `translateY(${(1 - titleIn) * 30}px)`,
         }}
       >
-        <Eyebrow size={20}>For Airbnb & VRBO hosts</Eyebrow>
+        <Eyebrow size={20}>For vacation rental hosts</Eyebrow>
         <Headline size={88} style={{ marginTop: 22 }}>
           Personalized
           <br />
@@ -520,9 +520,11 @@ const Cover: React.FC = () => (
     <Paper />
     <Brand style={{ left: 110, top: 96 }} />
     <div style={{ position: "absolute", left: 300, top: 330, width: 700 }}>
-      <Eyebrow size={26}>For Airbnb & VRBO hosts</Eyebrow>
-      <Headline size={160} style={{ marginTop: 34, lineHeight: 0.98 }}>
-        Airbnb
+      <Eyebrow size={26}>For vacation rental hosts</Eyebrow>
+      <Headline size={128} style={{ marginTop: 34, lineHeight: 1 }}>
+        Vacation
+        <br />
+        Rental
         <br />
         <Em>Welcome</Em>
         <br />
@@ -761,7 +763,7 @@ const HowItWorks: React.FC = () => (
       rotate={-2}
       style={{ width: "100%", textAlign: "center", top: 1270 }}
     >
-      No apps. Just send it on WhatsApp, text or Airbnb messages.
+      No apps. Just send it to your guests by WhatsApp or text.
     </Note>
   </AbsoluteFill>
 );

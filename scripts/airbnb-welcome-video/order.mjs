@@ -4,7 +4,7 @@
 // "photo" alanı, sipariş JSON'unun bulunduğu klasöre göre okunur.
 // JSON'dan sonraki ek argümanlar remotion render'a aynen geçer (ör. --browser-executable=...).
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 
 const file = process.argv[2];
@@ -91,4 +91,7 @@ const outFile = join(OUT, `${id}.mp4`);
 execFileSync("npx", ["remotion", "render", "AirbnbCheckin", outFile, `--props=${propsFile}`, "--log=error", ...process.argv.slice(3)], {
   stdio: "inherit",
 });
-console.log(`Hazır: ${outFile}`);
+// Etsy teslimde dosya başına en fazla 20 MB kabul ediyor (ZIP dahil).
+const mb = statSync(outFile).size / 1024 / 1024;
+console.log(`Hazır: ${outFile} (${mb.toFixed(1)} MB)`);
+if (mb > 18) console.warn("Uyarı: dosya Etsy'nin 20 MB sınırına yakın. Fotoğrafı küçültüp yeniden üret.");

@@ -32,7 +32,7 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "airbnb:order": "node scripts/airbnb-welcome-video/order.mjs",
-    "airbnb:etsy": "remotion render AirbnbEtsyPreview products/airbnb-welcome-video/listing/media/airbnb-welcome-video-preview.mp4 && for s in 1Cover:1-cover 2Scenes:2-what-guests-see 3HowItWorks:3-how-it-works 4Colors:4-color-options 5Languages:5-languages; do remotion still AirbnbEtsy${s%%:*} products/airbnb-welcome-video/listing/media/airbnb-welcome-video-${s#*:}.png; done",
+    "airbnb:etsy": "remotion render AirbnbEtsyPreview products/airbnb-welcome-video/listing/media/vacation-rental-welcome-video-preview.mp4 && for s in 1Cover:1-cover 2Scenes:2-what-guests-see 3HowItWorks:3-how-it-works 4Colors:4-color-options 5Languages:5-languages; do remotion still AirbnbEtsy${s%%:*} products/airbnb-welcome-video/listing/media/vacation-rental-welcome-video-${s#*:}.png; done",
     "airbnb:sample": "remotion render AirbnbCheckin products/airbnb-welcome-video/delivered/sample.mp4",
     "airbnb:music": "node scripts/airbnb-welcome-video/music.mjs"
   },
