@@ -22,9 +22,12 @@ import { LUXE, luxeFontsLoaded, SCRIPT } from "../theme";
 
 export const FPS = 30;
 export const DURATION = 18 * FPS;
-const W = 1080;
-const H = 1920;
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const W = 1080;
+export const H = 1920;
+export const clamp = {
+  extrapolateLeft: "clamp",
+  extrapolateRight: "clamp",
+} as const;
 
 // Zaman çizelgesi (kare).
 export const TIMES = {
@@ -47,6 +50,17 @@ export const TIMES = {
     details: 0,
   },
 } as const;
+
+export type LuxeTheme = {
+  bg: string;
+  bg2: string;
+  ink: string;
+  soft: string;
+  seal: readonly string[];
+  liner: string;
+  sprig: string;
+  dark: boolean;
+};
 
 export const THEMES = {
   ivory: {
@@ -104,9 +118,16 @@ const GENDER = {
     petal: "#9DB6CF",
   },
 } as const;
-const GOLD = ["#7A5A28", "#C9A867", "#EFDCA8", "#A27E3F", "#D8BD82", "#7A5A28"];
-const PAPER = "#F5EFE4";
-const CARD = "#FBF8F1";
+export const GOLD = [
+  "#7A5A28",
+  "#C9A867",
+  "#EFDCA8",
+  "#A27E3F",
+  "#D8BD82",
+  "#7A5A28",
+];
+export const PAPER = "#F5EFE4";
+export const CARD = "#FBF8F1";
 
 export const luxeSchema = z.object({
   mode: z.enum(["announcement", "reveal"]),
@@ -143,18 +164,19 @@ export const defaultLuxeAnnouncement: LuxeProps = {
 };
 
 // ---------- Yardımcılar ----------
-const rand = (i: number, s = 1) => {
+export const rand = (i: number, s = 1) => {
   const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
-const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const ease = (
+export const io = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+export const ease = (
   f: number,
   a: number,
   b: number,
   fn: (t: number) => number = (t) => 1 - (1 - t) ** 3,
 ) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: fn });
-const grad = (c: readonly string[], deg = 100) =>
+export const grad = (c: readonly string[], deg = 100) =>
   `linear-gradient(${deg}deg, ${c.map((x, i) => `${x} ${Math.round((i / (c.length - 1)) * 100)}%`).join(", ")})`;
 
 export const initials = (parents: string) =>
@@ -171,7 +193,7 @@ const babyInitial = (name: string) => {
 };
 
 /** Altın (ya da renkli) varak yazı: üzerinde yavaşça gezen parıltı. */
-const Foil: React.FC<{
+export const Foil: React.FC<{
   colors?: readonly string[];
   children: React.ReactNode;
   shine?: number; // bu karede üstünden beyaz bir ışık geçer
@@ -203,10 +225,10 @@ const Foil: React.FC<{
 };
 
 /** Varak yazının üstünde sırayla parlayan küçük dört köşeli yıldızlar. */
-const Glints: React.FC<{ at: number; spots: [number, number, number][] }> = ({
-  at,
-  spots,
-}) => {
+export const Glints: React.FC<{
+  at: number;
+  spots: [number, number, number][];
+}> = ({ at, spots }) => {
   const f = useCurrentFrame();
   return (
     <>
@@ -247,7 +269,7 @@ const Glints: React.FC<{ at: number; spots: [number, number, number][] }> = ({
 };
 
 /** Soldan sağa yumuşak kenarlı "yazılma" maskesi. */
-const WriteOn: React.FC<{ p: number; children: React.ReactNode }> = ({
+export const WriteOn: React.FC<{ p: number; children: React.ReactNode }> = ({
   p,
   children,
 }) => {
@@ -261,7 +283,7 @@ const WriteOn: React.FC<{ p: number; children: React.ReactNode }> = ({
   );
 };
 
-const SmallCaps: React.FC<{
+export const SmallCaps: React.FC<{
   size: number;
   color: string;
   children: React.ReactNode;
@@ -283,10 +305,10 @@ const SmallCaps: React.FC<{
   </div>
 );
 
-const Divider: React.FC<{ width?: number; style?: React.CSSProperties }> = ({
-  width = 300,
-  style,
-}) => (
+export const Divider: React.FC<{
+  width?: number;
+  style?: React.CSSProperties;
+}> = ({ width = 300, style }) => (
   <svg width={width} height={20} viewBox={`0 0 ${width} 20`} style={style}>
     <defs>
       <linearGradient id="gline" x1="0" x2="1">
@@ -376,9 +398,7 @@ const Sprig: React.FC<{
   );
 };
 
-const Table: React.FC<{ t: (typeof THEMES)[keyof typeof THEMES] }> = ({
-  t,
-}) => (
+export const Table: React.FC<{ t: LuxeTheme }> = ({ t }) => (
   <AbsoluteFill
     style={{
       background: `radial-gradient(110% 75% at 50% 45%, ${t.bg} 0%, ${t.bg2} 100%)`,
@@ -434,7 +454,7 @@ const LEAF_SHADOWS = Array.from({ length: 26 }, (_, i) => ({
   r: 40 + rand(i, 63) * 60,
   a: rand(i, 64) * 180,
 }));
-const Light: React.FC<{ dark: boolean }> = ({ dark }) => {
+export const Light: React.FC<{ dark: boolean }> = ({ dark }) => {
   const f = useCurrentFrame();
   const sway = Math.sin(f / 55) * 18;
   return (
@@ -492,10 +512,10 @@ const Light: React.FC<{ dark: boolean }> = ({ dark }) => {
 };
 
 // ---------- Zarf ----------
-const EW = 880;
-const EH = 620;
-const ENV_X = (W - EW) / 2;
-const ENV_Y = 780;
+export const EW = 880;
+export const EH = 620;
+export const ENV_X = (W - EW) / 2;
+export const ENV_Y = 780;
 const V = EH * 0.52; // cep ağzının en alt noktası
 const TIP = EH * 0.57; // kapak ucu
 
@@ -699,7 +719,7 @@ const FLAKES = Array.from({ length: 46 }, (_, i) => ({
   petal: i % 3 === 0,
   shape: Array.from({ length: 5 }, (_, k) => 30 + rand(i * 7 + k, 36) * 40),
 }));
-const Drift: React.FC<{ start: number; petal: string }> = ({
+export const Drift: React.FC<{ start: number; petal: string }> = ({
   start,
   petal,
 }) => {
@@ -758,13 +778,13 @@ const Drift: React.FC<{ start: number; petal: string }> = ({
 };
 
 // ---------- Kart içerikleri ----------
-const CW = 780;
-const CH = 1080;
-const CARD_X = (W - CW) / 2;
-const CARD_FINAL_Y = (H - CH) / 2 - 20;
+export const CW = 780;
+export const CH = 1080;
+export const CARD_X = (W - CW) / 2;
+export const CARD_FINAL_Y = (H - CH) / 2 - 20;
 
 // El yapımı kâğıt kenarı: çevre boyunca küçük düzensizlikler.
-const deckle = (w: number, h: number, amp: number, seed: number) => {
+export const deckle = (w: number, h: number, amp: number, seed: number) => {
   const pts: string[] = [];
   const side = (n: number, fn: (u: number) => [number, number]) => {
     for (let i = 0; i < n; i++) {
@@ -783,7 +803,7 @@ const deckle = (w: number, h: number, amp: number, seed: number) => {
 const CARD_EDGE = deckle(780, 1080, 2.4, 41);
 
 /** Kâğıt lifi dokusu: verilen şeklin içine (SourceGraphic) uygulanır. */
-const PaperTexture: React.FC<{ w: number; h: number; d?: string }> = ({
+export const PaperTexture: React.FC<{ w: number; h: number; d?: string }> = ({
   w,
   h,
   d,
@@ -801,7 +821,9 @@ const PaperTexture: React.FC<{ w: number; h: number; d?: string }> = ({
   </svg>
 );
 
-const CardShell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const CardShell: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
   <div
     style={{
       position: "relative",
@@ -855,7 +877,7 @@ const CardShell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   </div>
 );
 
-const Monogram: React.FC<{ text: string; color: string }> = ({
+export const Monogram: React.FC<{ text: string; color: string }> = ({
   text,
   color,
 }) => (
@@ -881,7 +903,7 @@ const Monogram: React.FC<{ text: string; color: string }> = ({
 
 const RevealCard: React.FC<{
   p: LuxeProps;
-  t: (typeof THEMES)[keyof typeof THEMES];
+  t: LuxeTheme;
   write: number;
   details: number;
 }> = ({ p, t, write, details }) => {
@@ -1061,7 +1083,7 @@ const Wreath: React.FC<{ letter: string; draw: number }> = ({
 
 const AnnouncementCard: React.FC<{
   p: LuxeProps;
-  t: (typeof THEMES)[keyof typeof THEMES];
+  t: LuxeTheme;
   write: number;
   rise: number;
 }> = ({ p, t, write, rise }) => {
@@ -1539,8 +1561,8 @@ const BabysBreath: React.FC<{ stem: string }> = ({ stem }) => {
 };
 
 /** Zarfı arka (astar, açık kapak) ve ön (cep, kapalı kapak, mühür) katmanlara ayırır. */
-const EnvelopeParts: React.FC<{
-  t: (typeof THEMES)[keyof typeof THEMES];
+export const EnvelopeParts: React.FC<{
+  t: LuxeTheme;
   c: number;
   mono: string;
   crack: number;
@@ -1671,6 +1693,49 @@ const EnvelopeParts: React.FC<{
   );
 };
 
+/** Kâğıt dokusu filtresi (paperTex) ve tüm kareye ince film grenini ekler. Sahnenin en üstüne konur. */
+export const LuxeFilters: React.FC = () => (
+  <svg
+    width={W}
+    height={H}
+    style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+  >
+    <filter id="paperTex" x="0" y="0" width="100%" height="100%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.04 0.07"
+        numOctaves="3"
+        seed="12"
+        result="big"
+      />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.9 0.35"
+        numOctaves="1"
+        seed="3"
+        result="fine"
+      />
+      <feBlend in="big" in2="fine" mode="multiply" result="mix" />
+      <feColorMatrix
+        in="mix"
+        values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 -0.55 0.32"
+        result="tex"
+      />
+      <feComposite in="tex" in2="SourceGraphic" operator="in" />
+    </filter>
+    <filter id="luxegrain">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.85"
+        numOctaves="2"
+        seed="5"
+      />
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.045 0" />
+    </filter>
+    <rect width={W} height={H} filter="url(#luxegrain)" />
+  </svg>
+);
+
 export const LuxeVideo: React.FC<LuxeProps> = (p) => {
   const ready = useFontsReady(luxeFontsLoaded);
   const music =
@@ -1678,45 +1743,7 @@ export const LuxeVideo: React.FC<LuxeProps> = (p) => {
   return (
     <AbsoluteFill style={{ background: THEMES[p.theme].bg }}>
       {ready && <Stage p={p} />}
-      <svg
-        width={W}
-        height={H}
-        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
-      >
-        <filter id="paperTex" x="0" y="0" width="100%" height="100%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.04 0.07"
-            numOctaves="3"
-            seed="12"
-            result="big"
-          />
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.9 0.35"
-            numOctaves="1"
-            seed="3"
-            result="fine"
-          />
-          <feBlend in="big" in2="fine" mode="multiply" result="mix" />
-          <feColorMatrix
-            in="mix"
-            values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 -0.55 0.32"
-            result="tex"
-          />
-          <feComposite in="tex" in2="SourceGraphic" operator="in" />
-        </filter>
-        <filter id="luxegrain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.85"
-            numOctaves="2"
-            seed="5"
-          />
-          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.045 0" />
-        </filter>
-        <rect width={W} height={H} filter="url(#luxegrain)" />
-      </svg>
+      <LuxeFilters />
       {p.music && (
         <Audio
           src={staticFile(`baby-announcement-video/${music}`)}

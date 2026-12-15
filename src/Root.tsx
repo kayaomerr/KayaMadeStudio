@@ -4,7 +4,17 @@ import { BabyComposition } from "./baby-announcement-video/BabyVideo";
 import { CheckinComposition } from "./airbnb-welcome-video/CheckinVideo";
 import { EtsyAssetsComposition } from "./airbnb-welcome-video/EtsyAssets";
 import { MenuEtsyComposition } from "./restaurant-menu-video/EtsyAssets";
+import { NyeEtsyComposition } from "./nye-countdown-video/EtsyAssets";
+import { NyeComposition } from "./nye-countdown-video/CountdownVideo";
 import { MenuComposition } from "./restaurant-menu-video/MenuVideo";
+import { LoveComposition } from "./love-story-video/LoveStoryVideo";
+import { LoveSamplesComposition } from "./love-story-video/SamplePhotos";
+import { LoveEtsyComposition } from "./love-story-video/EtsyAssets";
+import { WeddingComposition } from "./wedding-invitation-video/WeddingVideo";
+import { WeddingEtsyComposition } from "./wedding-invitation-video/EtsyAssets";
+import { BirthdayComposition } from "./milestone-birthday-video/BirthdayVideo";
+import { BirthdayEtsyComposition } from "./milestone-birthday-video/EtsyAssets";
+import { ValentineEtsyComposition } from "./valentine-proposal-video/EtsyAssets";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -16,6 +26,16 @@ export const RemotionRoot: React.FC = () => {
       <BabyComposition />
       <BabyEtsyComposition />
       <LuxeComposition />
+      <NyeComposition />
+      <NyeEtsyComposition />
+      <LoveComposition />
+      <LoveSamplesComposition />
+      <LoveEtsyComposition />
+      <WeddingComposition />
+      <WeddingEtsyComposition />
+      <BirthdayComposition />
+      <BirthdayEtsyComposition />
+      <ValentineEtsyComposition />
     </>
   );
 };

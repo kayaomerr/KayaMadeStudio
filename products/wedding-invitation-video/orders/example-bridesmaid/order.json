@@ -1,0 +1,31 @@
+{
+  "orderId": "example-bridesmaid",
+  "kind": "proposal",
+  "date": "September 18, 2027",
+  "city": "Bordeaux, France",
+  "details": [
+    "Twenty years of friendship, and I can't imagine this day without you."
+  ],
+  "signature": "Love always, Sofia",
+  "theme": "sage",
+  "photos": [
+    {
+      "file": "lake.jpg",
+      "caption": ""
+    },
+    {
+      "file": "balloons.jpg",
+      "caption": ""
+    }
+  ],
+  "people": [
+    {
+      "name": "Isabella",
+      "role": "Maid of Honor"
+    },
+    {
+      "name": "Chloe",
+      "role": "Bridesmaid"
+    }
+  ]
+}

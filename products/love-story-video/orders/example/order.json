@@ -1,0 +1,18 @@
+{
+  "orderId": "example",
+  "names": "Sofia & Mateo",
+  "occasion": "anniversary",
+  "since": "Since May 2021",
+  "message": "Five years, a hundred adventures and still my favorite person.",
+  "signature": "Mateo",
+  "theme": "noir",
+  "photos": [
+    { "file": "beach.jpg", "caption": "Where it all began" },
+    { "file": "city.jpg", "caption": "Our first date night" },
+    { "file": "lake.jpg", "caption": "" },
+    { "file": "paris.jpg", "caption": "Paris, finally" },
+    { "file": "dinner.jpg", "caption": "The night you said yes" },
+    { "file": "snow.jpg", "caption": "Our first winter" },
+    { "file": "coast.heic", "caption": "Home is wherever you are" }
+  ]
+}

@@ -31,6 +31,14 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
+    "love:order": "node scripts/love-story-video/order.mjs",
+    "love:music": "node scripts/love-story-video/music.mjs 12 && node scripts/love-story-video/music.mjs 12 --newyear",
+    "wedding:order": "node scripts/wedding-invitation-video/order.mjs",
+    "wedding:music": "node scripts/love-story-video/music.mjs 4 public/wedding-invitation-video/invitation-4.wav --hold=2 && node scripts/love-story-video/music.mjs 4 public/wedding-invitation-video/savethedate-4.wav --hold=1",
+    "valentine:order": "node scripts/wedding-invitation-video/order.mjs",
+    "birthday:order": "node scripts/milestone-birthday-video/order.mjs",
+    "birthday:music": "node scripts/love-story-video/music.mjs 8 public/milestone-birthday-video/birthday-8.wav --hold=1 --birthday",
+    "love:samples": "for s in beach city lake paris dinner snow field rain balloons desert coast sparklers; do remotion still LoveSamplePhoto public/love-story-video/samples/$s.jpg --props=\"{\\\"scene\\\":\\\"$s\\\"}\" --image-format=jpeg --jpeg-quality=88; done",
     "airbnb:order": "node scripts/airbnb-welcome-video/order.mjs",
     "airbnb:etsy": "remotion render AirbnbEtsyPreview products/airbnb-welcome-video/listing/media/vacation-rental-welcome-video-preview.mp4 && for s in 1Cover:1-cover 2Scenes:2-what-guests-see 3HowItWorks:3-how-it-works 4Colors:4-color-options 5Languages:5-languages; do remotion still AirbnbEtsy${s%%:*} products/airbnb-welcome-video/listing/media/vacation-rental-welcome-video-${s#*:}.png; done",
     "airbnb:sample": "remotion render AirbnbCheckin products/airbnb-welcome-video/delivered/sample.mp4",
@@ -41,7 +49,11 @@
     "baby:music": "node scripts/baby-announcement-video/music.mjs",
     "baby:order": "node scripts/baby-announcement-video/order.mjs",
     "baby:etsy": "remotion render BabyEtsyRevealPreview products/baby-announcement-video/listing/media/gender-reveal-video-preview.mp4 && remotion render BabyEtsyAnnouncementPreview products/baby-announcement-video/listing/media/pregnancy-announcement-video-preview.mp4 && for s in RevealCover:gender-reveal-cover AnnouncementCover:pregnancy-announcement-cover GirlOrBoy:girl-or-boy Themes:color-themes HowItWorks:how-it-works Custom:customize; do remotion still BabyEtsy${s%%:*} products/baby-announcement-video/listing/media/${s#*:}.jpg --image-format=jpeg --jpeg-quality=92; done",
-    "baby:music-luxe": "node scripts/baby-announcement-video/music-luxe.mjs"
+    "baby:music-luxe": "node scripts/baby-announcement-video/music-luxe.mjs",
+    "nye:music": "node scripts/nye-countdown-video/music.mjs",
+    "nye:order": "node scripts/nye-countdown-video/order.mjs",
+    "nye:etsy": "for t in gold silver midnight; do remotion render NyeCountdown products/nye-countdown-video/listing/media/preview-$t.mp4 --frames=1530-1973 --props=\"{\\\"theme\\\":\\\"$t\\\"}\"; done && remotion render NyeCountdown products/nye-countdown-video/listing/media/preview-personalized.mp4 --frames=1530-1973 --props='{\"theme\":\"midnight\",\"name\":\"The Miller Family\"}' && for s in GoldCover:gold-cover SilverCover:silver-cover MidnightCover:midnight-cover PersonalCover:personalized-cover Sequence:countdown-to-cheers Themes:three-editions HowItWorks:how-it-works Custom:customize; do remotion still NyeEtsy${s%%:*} products/nye-countdown-video/listing/media/${s#*:}.jpg --image-format=jpeg --jpeg-quality=92; done",
+    "nye:downloads": "for t in gold silver midnight; do remotion render NyeCountdown products/nye-countdown-video/listing/downloads/new-years-countdown-$t-1-minute.mp4 --crf=23 --audio-bitrate=192k --x264-preset=slow --props=\"{\\\"theme\\\":\\\"$t\\\"}\" && remotion render NyeCountdown products/nye-countdown-video/listing/downloads/new-years-countdown-$t-3-minutes.mp4 --crf=27 --audio-bitrate=192k --x264-preset=slow --props=\"{\\\"theme\\\":\\\"$t\\\",\\\"countdown\\\":180}\"; done"
   },
   "allowScripts": {
     "esbuild": false

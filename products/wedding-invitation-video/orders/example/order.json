@@ -1,0 +1,18 @@
+{
+  "orderId": "example",
+  "kind": "invitation",
+  "names": "Sofia & Mateo",
+  "date": "Saturday, September 18, 2027",
+  "time": "at five o'clock in the evening",
+  "venue": "Château de Vignes",
+  "city": "Bordeaux, France",
+  "details": ["Dinner & dancing to follow", "Cocktail attire"],
+  "rsvp": "Kindly reply by August 1, 2027",
+  "website": "sofiaandmateo.com",
+  "theme": "blush",
+  "photos": [
+    { "file": "beach.jpg", "caption": "" },
+    { "file": "paris.jpg", "caption": "" },
+    { "file": "coast.jpg", "caption": "" }
+  ]
+}

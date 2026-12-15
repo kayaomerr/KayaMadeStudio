@@ -29,3 +29,44 @@ public/baby-announcement-video/orders
 products/baby-announcement-video/delivered
 products/baby-announcement-video/samples
 products/baby-announcement-video/listing/media
+
+# --- New Year's Eve Countdown Video ---
+# Siparişler: alıcıların aile/işletme adları. Asla commit etme.
+products/nye-countdown-video/orders/*
+!products/nye-countdown-video/orders/example.json
+products/nye-countdown-video/delivered
+products/nye-countdown-video/listing/media
+products/nye-countdown-video/listing/downloads
+# Müzikler büyük (15–37 MB); npm run nye:music ile yeniden üretilir.
+public/nye-countdown-video/*.wav
+
+# --- Love Story Video ---
+# Siparişler: alıcıların özel fotoğrafları, isimleri ve mesajları. Asla commit etme.
+products/love-story-video/orders/*
+!products/love-story-video/orders/example
+!products/love-story-video/orders/example-year
+public/love-story-video/orders
+products/love-story-video/delivered
+products/love-story-video/listing/media
+# Müzik npm run love:music ile yeniden üretilir.
+public/love-story-video/*.wav
+
+# --- Wedding Invitation Video ---
+# Siparişler: çiftlerin isimleri, tarihleri, mekânları ve fotoğrafları. Asla commit etme.
+products/wedding-invitation-video/orders/*
+!products/wedding-invitation-video/orders/example
+!products/wedding-invitation-video/orders/example-std
+!products/wedding-invitation-video/orders/example-bridesmaid
+public/wedding-invitation-video/orders
+products/wedding-invitation-video/delivered
+# Müzik npm run wedding:music ile yeniden üretilir.
+public/wedding-invitation-video/*.wav
+products/milestone-birthday-video/orders/*
+!products/milestone-birthday-video/orders/example
+public/milestone-birthday-video/orders
+products/milestone-birthday-video/delivered
+# Müzik npm run birthday:music ile yeniden üretilir.
+public/milestone-birthday-video/*.wav
+products/valentine-proposal-video/orders/*
+!products/valentine-proposal-video/orders/example
+products/valentine-proposal-video/delivered

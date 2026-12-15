@@ -1,0 +1,13 @@
+{
+  "orderId": "example",
+  "kind": "valentine",
+  "names": "Olivia",
+  "date": "February 14, 2027",
+  "details": ["Three years, and you still give me butterflies."],
+  "signature": "Love, Noah",
+  "photos": [
+    { "file": "beach.jpg", "caption": "" },
+    { "file": "paris.jpg", "caption": "" },
+    { "file": "sparklers.jpg", "caption": "" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "orderId": "example-year",
+  "names": "The Miller Family",
+  "occasion": "newyear",
+  "since": "A year to remember",
+  "message": "Thank you for every laugh, every trip and every ordinary day.",
+  "signature": "The Millers",
+  "photos": [
+    { "file": "beach.jpg", "caption": "January" },
+    { "file": "city.jpg", "caption": "Our first night in New York" },
+    { "file": "lake.jpg", "caption": "April" },
+    { "file": "paris.jpg", "caption": "Paris in June" },
+    { "file": "dinner.jpg", "caption": "Grandma's 80th" },
+    { "file": "snow.jpg", "caption": "Snow day" },
+    { "file": "field.jpg", "caption": "Summer, at last" }
+  ]
+}

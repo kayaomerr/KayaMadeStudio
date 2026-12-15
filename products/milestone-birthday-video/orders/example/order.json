@@ -1,0 +1,17 @@
+{
+  "orderId": "example",
+  "name": "David",
+  "age": 40,
+  "since": "Est. 1986",
+  "message": "Forty looks good on you. Thank you for every laugh along the way.",
+  "signature": "Anna & the kids",
+  "theme": "ivory",
+  "photos": [
+    { "file": "beach.jpg", "caption": "1986 · Where it all began" },
+    { "file": "field.jpg", "caption": "Summers at Grandma's" },
+    { "file": "city.jpg", "caption": "The college years" },
+    { "file": "coast.jpg", "caption": "The day we said yes" },
+    { "file": "snow.jpg", "caption": "Our first Christmas, four of us" },
+    { "file": "dinner.jpg", "caption": "Still our favorite table" }
+  ]
+}
