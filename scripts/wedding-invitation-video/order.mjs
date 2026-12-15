@@ -8,7 +8,7 @@
 //
 // order.json alanları:
 //   orderId    Etsy sipariş numarası
-//   kind       invitation | savethedate | proposal           (varsayılan invitation; proposal = nedime daveti)
+//   kind       invitation | savethedate | proposal | valentine | groomsman (varsayılan invitation; proposal = nedime daveti)
 //   names      "Emma & Jake"                                 (zorunlu; mühürde "E & J")
 //   monogram   mühür harfleri                                (varsayılan isimlerden)
 //   date       davetiye: "Saturday, June 12, 2027"; save the date: "06 · 12 · 2027" (zorunlu)
@@ -23,7 +23,7 @@
 //              (save the date'te boşsa tam tarih ve şehir yazılmalı)
 //   rsvp       "Kindly reply by May 1, 2027" (save the date'te varsayılan "Formal invitation to follow")
 //   website    "emmaandjake.com"
-//   theme      ivory | sage | blush | noir | midnight | rouge (varsayılan ivory; valentine'de rouge)
+//   theme      ivory | sage | blush | noir | midnight | rouge | forest | slate (varsayılan ivory; valentine: rouge, groomsman: midnight)
 //   photos     isteğe bağlı: [{ "file": "01.jpg", "caption": "" }, ...]
 //   music      true/false (varsayılan true)
 // Nedime daveti (kind "proposal", bkz. orders/example-bridesmaid/order.json):
@@ -38,6 +38,9 @@
 // "Will you be my Valentine?" (kind "valentine", bkz. products/valentine-proposal-video/orders/example):
 //   nedime davetiyle aynı alanlar; role varsayılan "Valentine" ("Galentine" da olur), closing varsayılan
 //   "Forever yours", theme varsayılan rouge. Çıktı products/valentine-proposal-video/delivered/ altına.
+// "Will you be my Groomsman?" (kind "groomsman", bkz. products/groomsman-proposal-video/orders/example):
+//   nedime davetiyle aynı alanlar; role varsayılan "Groomsman" ("Best Man", "Usher"…), theme varsayılan
+//   midnight (forest ve slate da var). Çıktı products/groomsman-proposal-video/delivered/ altına.
 // JSON'dan sonraki ek argümanlar remotion render'a aynen geçer (ör. --browser-executable=...).
 //
 // Alıcı fotoğrafları ve bilgileri özel veridir: orders/ ve public/wedding-invitation-video/orders git'e girmez.
@@ -87,16 +90,23 @@ if (personArg) {
 const id = idBase.replace(/[^\w-]/g, "_");
 
 const kind = s(order.kind).toLowerCase() || "invitation";
-if (!["invitation", "savethedate", "proposal", "valentine"].includes(kind))
+if (
+  !["invitation", "savethedate", "proposal", "valentine", "groomsman"].includes(
+    kind,
+  )
+)
   fail(
-    `kind invitation, savethedate, proposal ya da valentine olmalı (gelen: "${order.kind}")`,
+    `kind invitation, savethedate, proposal, valentine ya da groomsman olmalı (gelen: "${order.kind}")`,
   );
 const invite = kind === "invitation";
 const valentine = kind === "valentine";
-const proposal = kind === "proposal" || valentine;
+const groomsman = kind === "groomsman";
+const proposal = kind === "proposal" || valentine || groomsman;
 const product = valentine
   ? "valentine-proposal-video"
-  : "wedding-invitation-video";
+  : groomsman
+    ? "groomsman-proposal-video"
+    : "wedding-invitation-video";
 const signature = s(order.signature);
 if (proposal && !signature) fail('signature boş olamaz (ör. "Love, Emma").');
 const names = s(order.names);
@@ -111,8 +121,19 @@ const nextFeb14 = () => {
 const date =
   s(order.date) === "-" ? "" : s(order.date) || (valentine ? nextFeb14() : "");
 if (!date && !proposal) fail("date boş olamaz.");
-const THEMES = ["ivory", "sage", "blush", "noir", "midnight", "rouge"];
-const theme = s(order.theme).toLowerCase() || (valentine ? "rouge" : "ivory");
+const THEMES = [
+  "ivory",
+  "sage",
+  "blush",
+  "noir",
+  "midnight",
+  "rouge",
+  "forest",
+  "slate",
+];
+const theme =
+  s(order.theme).toLowerCase() ||
+  (valentine ? "rouge" : groomsman ? "midnight" : "ivory");
 if (!THEMES.includes(theme))
   fail(
     `theme şunlardan biri olmalı: ${THEMES.join(", ")} (gelen: "${order.theme}")`,
@@ -205,7 +226,7 @@ if (music)
   );
 
 const props = {
-  kind: valentine ? "proposal" : kind,
+  kind: proposal ? "proposal" : kind,
   names,
   monogram: s(order.monogram),
   intro:
@@ -239,7 +260,8 @@ const props = {
     (kind === "savethedate" ? "Formal invitation to follow" : ""),
   website: s(order.website),
   role: proposal
-    ? s(order.role) || (valentine ? "Valentine" : "Bridesmaid")
+    ? s(order.role) ||
+      (valentine ? "Valentine" : groomsman ? "Groomsman" : "Bridesmaid")
     : "",
   signature: proposal ? signature : "",
   photos,
@@ -254,7 +276,7 @@ writeFileSync(propsFile, JSON.stringify(props, null, 2));
 const outFile = `products/${product}/delivered/${id}.mp4`;
 const seconds = (300 + (hold + photos.length) * 105 + 300) / 30;
 console.log(
-  `${invite ? "Davetiye" : valentine ? "Valentine" : proposal ? "Nedime daveti" : "Save the Date"} · ${names} · ${theme} · ${photos.length} fotoğraf · ${seconds.toFixed(0)} sn`,
+  `${invite ? "Davetiye" : valentine ? "Valentine" : groomsman ? "Sağdıç daveti" : proposal ? "Nedime daveti" : "Save the Date"} · ${names} · ${theme} · ${photos.length} fotoğraf · ${seconds.toFixed(0)} sn`,
 );
 try {
   execFileSync(
@@ -266,7 +288,9 @@ try {
         ? "WeddingInvitation"
         : valentine
           ? "ValentineProposal"
-          : proposal
+          : groomsman
+            ? "GroomsmanProposal"
+            : proposal
             ? "BridesmaidProposal"
             : "SaveTheDate",
       outFile,

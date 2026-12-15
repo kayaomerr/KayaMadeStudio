@@ -1,0 +1,16 @@
+{
+  "orderId": "example",
+  "kind": "groomsman",
+  "names": "Daniel",
+  "role": "Best Man",
+  "date": "September 18, 2027",
+  "city": "Napa Valley",
+  "details": ["Twenty years of friendship. There's no one I'd rather have next to me."],
+  "signature": "Cheers, Ryan",
+  "theme": "forest",
+  "photos": [
+    { "file": "lake.jpg", "caption": "" },
+    { "file": "desert.jpg", "caption": "" },
+    { "file": "coast.jpg", "caption": "" }
+  ]
+}

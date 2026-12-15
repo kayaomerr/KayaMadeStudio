@@ -32,7 +32,10 @@ export const SCENES = {
 type Scene = keyof typeof SCENES;
 const sceneSchema = z.object({
   scene: z.enum(Object.keys(SCENES) as [Scene, ...Scene[]]),
+  // Sağdıç daveti örnekleri: çift yerine yan yana duran iki arkadaş.
+  buddies: z.boolean().optional(),
 });
+const BuddiesCtx = React.createContext(false);
 
 /** Gürültüden sırt çizgisi (dağ/tepe silüeti). */
 const ridge = (
@@ -65,6 +68,7 @@ const Couple: React.FC<{
   fill: string;
   hug?: boolean;
 }> = ({ x, y, s, fill, hug }) => {
+  const buddies = React.useContext(BuddiesCtx);
   const k = s / 200;
   const person = (dx: number, h: number, dress: boolean) => (
     <g transform={`translate(${dx} 0)`}>
@@ -81,6 +85,15 @@ const Couple: React.FC<{
       )}
     </g>
   );
+  if (buddies)
+    return (
+      <g transform={`translate(${x} ${y}) scale(${k})`} fill={fill}>
+        {person(-30, 196, false)}
+        {person(30, 188, false)}
+        {/* Omza atılmış kol */}
+        <path d="M-14 -162 Q8 -176 30 -160 L30 -152 Q8 -166 -14 -152 Z" />
+      </g>
+    );
   return (
     <g transform={`translate(${x} ${y}) scale(${k})`} fill={fill}>
       {person(hug ? -16 : -24, 196, false)}
@@ -821,6 +834,7 @@ const SceneArt: React.FC<{ scene: Scene; w: number; h: number }> = ({
 
 export const SamplePhoto: React.FC<z.infer<typeof sceneSchema>> = ({
   scene,
+  buddies = false,
 }) => {
   const [w, h] = SCENES[scene];
   return (
@@ -851,7 +865,9 @@ export const SamplePhoto: React.FC<z.infer<typeof sceneSchema>> = ({
           </radialGradient>
         </defs>
         <g style={{ filter: "blur(0.6px)" }}>
-          <SceneArt scene={scene} w={w} h={h} />
+          <BuddiesCtx.Provider value={buddies}>
+            <SceneArt scene={scene} w={w} h={h} />
+          </BuddiesCtx.Provider>
         </g>
         <rect width={w} height={h} fill="url(#vig)" />
         <rect width={w} height={h} filter="url(#grain)" />

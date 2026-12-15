@@ -4,7 +4,8 @@
 //      Save the Date'te kart: altın varakla "Save the Date", isimler, büyük tarih, şehir.
 //   2. Kart okunsun diye bekler (hold), sonra isteğe bağlı nişan fotoğrafları baskı olarak düşer.
 //   3. Final kartı: "We can't wait to celebrate with you", ayrıntılar (yemek, kıyafet), RSVP ve web sitesi.
-//   Nedime daveti (kind "proposal") aynı kartla "Will you be my Valentine?" videosu da olur (ValentineProposal).
+//   Nedime daveti (kind "proposal") aynı kartla "Will you be my Valentine?" (ValentineProposal)
+//   ve "Will you be my Groomsman?" (GroomsmanProposal) videoları da olur.
 // Süre: INTRO + (hold + fotoğraf sayısı) * PH + FIN. Müzik love-story-video/music.mjs --hold ile aynı zamanlarda.
 import React from "react";
 import {
@@ -54,7 +55,7 @@ import {
 } from "../love-story-video/LoveStoryVideo";
 
 export const WEDDING_THEMES: Record<
-  "ivory" | "sage" | "blush" | "noir" | "midnight" | "rouge",
+  "ivory" | "sage" | "blush" | "noir" | "midnight" | "rouge" | "forest" | "slate",
   LuxeTheme
 > = {
   ivory: LOVE_THEMES.ivory,
@@ -63,6 +64,28 @@ export const WEDDING_THEMES: Record<
   noir: LOVE_THEMES.noir,
   midnight: LOVE_THEMES.midnight,
   rouge: LOVE_THEMES.rouge, // Sevgililer Günü
+  // Sağdıç daveti: koyu orman yeşili keten, altın mühür.
+  forest: {
+    bg: "#27352D",
+    bg2: "#0D1611",
+    ink: "#F1E9D6",
+    soft: "#B7B5A3",
+    seal: ["#D8B878", "#A3824A", "#6E5429"],
+    liner: "#15201A",
+    sprig: "#506052",
+    dark: true,
+  },
+  // Sağdıç daveti: antrasit, gümüş mühür.
+  slate: {
+    bg: "#3A3F46",
+    bg2: "#15181C",
+    ink: "#EFEBE3",
+    soft: "#B6B4AE",
+    seal: ["#DADDE0", "#A0A5AB", "#5F656C"],
+    liner: "#1D2125",
+    sprig: "#5E656D",
+    dark: true,
+  },
 };
 const PETAL = {
   ivory: "#EFE4D6",
@@ -71,6 +94,8 @@ const PETAL = {
   noir: "#D9BC7A",
   midnight: "#D9BC7A",
   rouge: "#C9606C",
+  forest: "#D9BC7A",
+  slate: "#C9CDD2",
 } as const;
 /** Davetiye ve nedime davetinde kartı okumak için 2 ölçü (7 sn), Save the Date'te 1 ölçü bekleme. */
 export const holdFor = (kind: WeddingProps["kind"]) =>
@@ -100,7 +125,16 @@ export const weddingSchema = z.object({
   role: z.string(), // nedime daveti: "Bridesmaid", "Maid of Honor", "Flower Girl"...
   signature: z.string(), // nedime daveti: final kartındaki imza ("Love, Emma")
   photos: z.array(photoSchema),
-  theme: z.enum(["ivory", "sage", "blush", "noir", "midnight", "rouge"]),
+  theme: z.enum([
+    "ivory",
+    "sage",
+    "blush",
+    "noir",
+    "midnight",
+    "rouge",
+    "forest",
+    "slate",
+  ]),
   musicSrc: z.string(),
   music: z.boolean(),
   musicVolume: z.number().min(0).max(1),
@@ -194,6 +228,29 @@ export const defaultValentine: WeddingProps = {
     COUPLE.some((s) => ph.src.endsWith(`/${s}.jpg`)),
   ).map((ph) => ({ ...ph, caption: "" })),
   theme: "rouge",
+};
+
+// "Will you be my Groomsman?": nedime davetiyle aynı kart, koyu temalar ve açık hava fotoğrafları.
+// Örnekler SamplePhotos.tsx'in "buddies" modu: npm run groomsman:samples
+const BUDDIES = ["lake", "desert", "field", "coast"];
+export const defaultGroomsman: WeddingProps = {
+  ...defaultProposal,
+  names: "Michael",
+  intro: "A little question for you",
+  closing: "I can't say I do without you",
+  details: [
+    "You've had my back since day one. I'd be honored to have you by my side.",
+  ],
+  role: "Groomsman",
+  signature: "Cheers, Jake",
+  photos: SAMPLE_PHOTOS.filter((ph) =>
+    BUDDIES.some((s) => ph.src.endsWith(`/${s}.jpg`)),
+  ).map((ph) => ({
+    ...ph,
+    src: ph.src.replace("love-story-video/", "groomsman-proposal-video/"),
+    caption: "",
+  })),
+  theme: "midnight",
 };
 
 const mono = (p: WeddingProps) => p.monogram.trim() || initials(p.names);
@@ -745,6 +802,17 @@ export const WeddingComposition = () => (
       height={H}
       schema={weddingSchema}
       defaultProps={defaultValentine}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="GroomsmanProposal"
+      component={WeddingVideo}
+      durationInFrames={durationFor(4, 2)}
+      fps={FPS}
+      width={W}
+      height={H}
+      schema={weddingSchema}
+      defaultProps={defaultGroomsman}
       calculateMetadata={calculateMetadata}
     />
   </Folder>

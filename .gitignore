@@ -70,3 +70,6 @@ public/milestone-birthday-video/*.wav
 products/valentine-proposal-video/orders/*
 !products/valentine-proposal-video/orders/example
 products/valentine-proposal-video/delivered
+products/groomsman-proposal-video/orders/*
+!products/groomsman-proposal-video/orders/example
+products/groomsman-proposal-video/delivered
