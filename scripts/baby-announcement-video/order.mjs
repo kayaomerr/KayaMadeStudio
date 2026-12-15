@@ -11,7 +11,8 @@
 //   headline  duyurunun ilk cümlesi (boşsa "Something little is on the way")
 //   photo     ultrason fotoğrafı, JSON'un klasörüne göre (boşsa çizim)
 //   sibling   isteğe bağlı: "Promoted to big sister: Lily"
-//   theme     sage | blush | sky | cream | lavender
+//   theme     ivory | sage | blush | midnight   (premium zarf tasarımı)
+//   style     isteğe bağlı "pastel": eski bulutlu tasarım (temalar: sage | blush | sky | cream | lavender)
 //   music     true/false (varsayılan true)
 // JSON'dan sonraki ek argümanlar remotion render'a aynen geçer (ör. --browser-executable=...).
 import { execFileSync } from "node:child_process";
@@ -55,10 +56,12 @@ if (headline.length > 48) warn(`headline ${headline.length} karakter; 48'i geçm
 const sibling = s(order.sibling);
 if (sibling.length > 40) warn(`sibling ${sibling.length} karakter; 40'ı geçmemesi iyi olur.`);
 
-const THEMES = ["sage", "blush", "sky", "cream", "lavender"];
+const pastel = s(order.style).toLowerCase() === "pastel";
+const THEMES = pastel ? ["sage", "blush", "sky", "cream", "lavender"] : ["ivory", "sage", "blush", "midnight"];
 const t = s(order.theme).toLowerCase();
-const palette = THEMES.includes(t) ? t : type === "reveal" ? "cream" : "sage";
-if (t && !THEMES.includes(t)) warn(`Bilinmeyen tema "${order.theme}", ${palette} kullanıldı.`);
+const fallback = pastel ? (type === "reveal" ? "cream" : "sage") : type === "reveal" ? "ivory" : "sage";
+const palette = THEMES.includes(t) ? t : fallback;
+if (t && !THEMES.includes(t)) warn(`Bilinmeyen tema "${order.theme}", ${palette} kullanıldı. Seçenekler: ${THEMES.join(", ")}`);
 
 let photo = "";
 if (s(order.photo)) {
@@ -80,15 +83,21 @@ const props = {
   headline,
   photo,
   sibling,
-  palette,
+  ...(pastel ? { palette } : { theme: palette }),
   music: order.music !== false,
-  musicVolume: 0.7,
+  musicVolume: pastel ? 0.7 : 0.75,
 };
 mkdirSync("products/baby-announcement-video/delivered", { recursive: true });
 const propsFile = `products/baby-announcement-video/delivered/${id}.props.json`;
 writeFileSync(propsFile, JSON.stringify(props, null, 2));
 const outFile = `products/baby-announcement-video/delivered/${id}.mp4`;
-const comp = type === "reveal" ? "GenderReveal" : "BabyAnnouncement";
+const comp = pastel
+  ? type === "reveal"
+    ? "GenderReveal"
+    : "BabyAnnouncement"
+  : type === "reveal"
+    ? "LuxeReveal"
+    : "LuxeAnnouncement";
 console.log(`${comp} · ${babyName} · ${type === "reveal" ? gender + " · " : ""}${palette}${photo ? " · fotoğraflı" : ""}`);
 execFileSync("npx", ["remotion", "render", comp, outFile, `--props=${propsFile}`, "--log=error", ...process.argv.slice(3)], {
   stdio: "inherit",

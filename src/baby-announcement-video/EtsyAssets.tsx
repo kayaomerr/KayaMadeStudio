@@ -1,6 +1,6 @@
 // Etsy ilanları için tanıtım materyalleri (4:3, 2000x1500 görseller + 1440x1080 önizleme videoları).
-// İki ilan: "Gender Reveal Video" ve "Pregnancy Announcement Video". Kapaklar ilana özel,
-// diğer görseller iki ilanda ortak. Stil: KayaMade Studio markası (bkz. src/lib/brand.tsx).
+// İki ilan: "Luxury Gender Reveal Video" ve "Elegant Pregnancy Announcement Video" (premium zarf tasarımı,
+// bkz. LuxeVideo.tsx). Kapaklar ilana özel, diğer görseller ortak. Stil: KayaMade Studio markası.
 // Kapakta önemli her şey ortadaki kare alanda (x 250–1750): Etsy küçük resmi kareye kırpar.
 import React from "react";
 import {
@@ -31,43 +31,44 @@ import {
 } from "../lib/brand";
 import { SANS, SERIF } from "../theme";
 import {
-  BabyProps,
-  BabyVideo,
-  defaultAnnouncement,
-  defaultReveal,
+  defaultLuxeAnnouncement,
+  defaultLuxeReveal,
   DURATION,
-} from "./BabyVideo";
+  LuxeProps,
+  LuxeVideo,
+} from "./LuxeVideo";
 
 const W = 2000;
 const H = 1500;
 
 // Videodaki "dolu" anlar.
-const R = { balloons: 80, count: 136, reveal: 300, card: 480 };
-const A = { headline: 70, polaroid: 210, date: 360, card: 500 };
+const R = { envelope: 60, open: 262, card: 480 };
+const A = { envelope: 60, open: 160, card: 480 };
 
-const boy: BabyProps = {
-  ...defaultReveal,
+const girl: LuxeProps = defaultLuxeReveal;
+const boy: LuxeProps = {
+  ...defaultLuxeReveal,
   gender: "boy",
-  palette: "sky",
+  theme: "midnight",
   babyName: "Baby Rodriguez",
   parents: "Sofia & Daniel",
   dueDate: "August 2027",
 };
-const girl: BabyProps = defaultReveal;
+const announcement: LuxeProps = defaultLuxeAnnouncement;
 
 // ---------- Telefon çerçevesi ----------
 const Phone: React.FC<{
   width: number;
-  props?: BabyProps;
+  props?: LuxeProps;
   frame?: number; // verilirse o kareye dondurulur, yoksa canlı oynar
   rotate?: number;
   style?: React.CSSProperties;
-}> = ({ width, props = defaultAnnouncement, frame, rotate = 0, style }) => {
+}> = ({ width, props = girl, frame, rotate = 0, style }) => {
   const bezel = width * 0.035;
   const inner = width - bezel * 2;
   const innerH = inner * (16 / 9);
   const radius = width * 0.12;
-  const video = <BabyVideo {...props} music={false} />;
+  const video = <LuxeVideo {...props} music={false} />;
   return (
     <div
       style={{
@@ -127,67 +128,28 @@ const Phone: React.FC<{
   );
 };
 
-const Caption: React.FC<{
-  n: string;
-  text: string;
-  style?: React.CSSProperties;
-}> = ({ n, text, style }) => (
-  <div
-    style={{
-      position: "absolute",
-      display: "flex",
-      alignItems: "baseline",
-      gap: 14,
-      ...style,
-    }}
-  >
-    <Eyebrow size={22} style={{ color: C.ink }}>
-      {n}
-    </Eyebrow>
-    <div
-      style={{
-        fontFamily: SERIF,
-        fontStyle: "italic",
-        fontSize: 44,
-        color: C.ink,
-      }}
-    >
-      {text}
-    </div>
-  </div>
-);
-
 // Üç telefon yan yana, ortadaki biraz önde.
 const Trio: React.FC<{
-  props: BabyProps;
+  props: LuxeProps;
   frames: [number, number, number];
   top: number;
-  captions?: [string, string, string];
-}> = ({ props, frames, top, captions }) => {
-  const w = 400;
+}> = ({ props, frames, top }) => {
   const xs = [330, 800, 1270];
   return (
     <>
       {frames.map((fr, i) => (
-        <React.Fragment key={i}>
-          <Phone
-            width={w}
-            props={props}
-            frame={fr}
-            rotate={[-4, 0, 4][i]}
-            style={{ left: xs[i], top: top + (i === 1 ? -30 : 20) }}
-          />
-          {captions && (
-            <Caption
-              n={`0${i + 1}`}
-              text={captions[i]}
-              style={{
-                left: xs[i] + 30,
-                top: top + 790 + (i === 1 ? -30 : 20),
-              }}
-            />
-          )}
-        </React.Fragment>
+        <Phone
+          key={i}
+          width={400}
+          props={props}
+          frame={fr}
+          rotate={[-4, 0, 4][i]}
+          style={{
+            left: xs[i],
+            top: top + (i === 1 ? -30 : 20),
+            zIndex: i === 1 ? 1 : 0,
+          }}
+        />
       ))}
     </>
   );
@@ -199,17 +161,15 @@ const RevealCover: React.FC = () => (
     <Paper />
     <Brand style={{ left: 110, top: 96 }} />
     <Center top={200}>
-      <Eyebrow size={26}>Personalized · Boy or Girl</Eyebrow>
+      <Eyebrow size={26}>Wax seal · envelope · gold foil</Eyebrow>
       <Headline size={128} style={{ marginTop: 24, whiteSpace: "nowrap" }}>
         Gender <Em>Reveal</Em> Video
       </Headline>
-      <Pill style={{ marginTop: 34 }}>
-        Your names & date · ready to share MP4
-      </Pill>
+      <Pill style={{ marginTop: 34 }}>Personalized · ready to share MP4</Pill>
     </Center>
-    <Trio props={girl} frames={[R.balloons, R.count, R.reveal]} top={600} />
-    <Note size={50} rotate={-4} style={{ left: 1500, top: 1380 }}>
-      3, 2, 1… it&rsquo;s a girl!
+    <Trio props={girl} frames={[R.envelope, R.open, R.card]} top={600} />
+    <Note size={50} rotate={-4} style={{ left: 1480, top: 1380 }}>
+      III, II, I… it&rsquo;s a girl!
     </Note>
   </AbsoluteFill>
 );
@@ -219,73 +179,63 @@ const AnnouncementCover: React.FC = () => (
     <Paper />
     <Brand style={{ left: 110, top: 96 }} />
     <Center top={200}>
-      <Eyebrow size={26}>Personalized · Add your ultrasound</Eyebrow>
+      <Eyebrow size={26}>Wax seal · envelope · your ultrasound</Eyebrow>
       <Headline size={106} style={{ marginTop: 24, whiteSpace: "nowrap" }}>
         Pregnancy <Em>Announcement</Em> Video
       </Headline>
-      <Pill style={{ marginTop: 34 }}>
-        Your names & due date · ready to share MP4
-      </Pill>
+      <Pill style={{ marginTop: 34 }}>Personalized · ready to share MP4</Pill>
     </Center>
     <Trio
-      props={defaultAnnouncement}
-      frames={[A.headline, A.polaroid, A.card]}
+      props={announcement}
+      frames={[A.envelope, A.open, A.card]}
       top={600}
     />
-    <Note size={50} rotate={-4} style={{ left: 1530, top: 1380 }}>
-      with soft music
+    <Note size={50} rotate={-4} style={{ left: 1520, top: 1380 }}>
+      with piano & strings
     </Note>
   </AbsoluteFill>
 );
 
 // ---------- Kız / erkek ----------
-const PinkOrBlue: React.FC = () => (
+const GirlOrBoy: React.FC = () => (
   <AbsoluteFill>
     <Paper />
     <Brand style={{ left: 110, top: 96 }} />
     <Center top={230}>
       <Eyebrow>The big moment</Eyebrow>
       <Headline size={104} style={{ marginTop: 22 }}>
-        Pink <Em>or</Em> blue
+        Girl <Em>or</Em> boy
       </Headline>
       <Sub style={{ marginTop: 24 }}>
-        Countdown, color burst & confetti, then your names.
+        The seal breaks, the card rises, the word appears in foil.
       </Sub>
     </Center>
     <Phone
-      width={400}
-      props={girl}
-      frame={R.reveal}
-      rotate={-3}
-      style={{ left: 470, top: 560 }}
-    />
-    <Phone
-      width={400}
+      width={420}
       props={girl}
       frame={R.card}
-      rotate={2}
-      style={{ left: 820, top: 590, zIndex: 1 }}
+      rotate={-3}
+      style={{ left: 560, top: 560 }}
     />
     <Phone
-      width={400}
+      width={420}
       props={boy}
-      frame={R.reveal}
-      rotate={4}
-      style={{ left: 1170, top: 560 }}
+      frame={R.card}
+      rotate={3}
+      style={{ left: 1020, top: 560 }}
     />
-    <Note size={46} rotate={-3} style={{ left: 120, top: 1080, width: 330 }}>
+    <Note size={46} rotate={-3} style={{ left: 130, top: 1040, width: 360 }}>
       tell us in the personalization box. We keep it secret!
     </Note>
   </AbsoluteFill>
 );
 
 // ---------- Temalar ----------
-const THEMES: [BabyProps["palette"], string][] = [
+const THEMES: [LuxeProps["theme"], string][] = [
+  ["ivory", "Ivory"],
   ["sage", "Sage"],
   ["blush", "Blush"],
-  ["sky", "Sky"],
-  ["cream", "Cream"],
-  ["lavender", "Lavender"],
+  ["midnight", "Midnight"],
 ];
 const Themes: React.FC = () => (
   <AbsoluteFill>
@@ -294,28 +244,28 @@ const Themes: React.FC = () => (
     <Center top={230}>
       <Eyebrow>Pick your theme</Eyebrow>
       <Headline size={104} style={{ marginTop: 22 }}>
-        Five <Em>soft</Em> colors
+        Four <Em>timeless</Em> looks
       </Headline>
     </Center>
-    {THEMES.map(([p, label], i) => (
-      <React.Fragment key={p}>
+    {THEMES.map(([theme, label], i) => (
+      <React.Fragment key={theme}>
         <Phone
-          width={300}
-          props={{ ...defaultAnnouncement, palette: p }}
-          frame={A.card}
-          rotate={[-3, 2, -1, 3, -2][i]}
-          style={{ left: 175 + i * 345, top: 560 }}
+          width={330}
+          props={{ ...girl, theme }}
+          frame={R.envelope}
+          rotate={[-3, 2, -1, 3][i]}
+          style={{ left: 230 + i * 400, top: 540 }}
         />
         <div
           style={{
             position: "absolute",
-            left: 175 + i * 345,
-            width: 300,
-            top: 1160,
+            left: 230 + i * 400,
+            width: 330,
+            top: 1150,
             textAlign: "center",
             fontFamily: SERIF,
             fontStyle: "italic",
-            fontSize: 46,
+            fontSize: 48,
             color: C.ink,
           }}
         >
@@ -326,9 +276,9 @@ const Themes: React.FC = () => (
     <Note
       size={44}
       rotate={-2}
-      style={{ left: 0, right: 0, top: 1290, textAlign: "center" }}
+      style={{ left: 0, right: 0, top: 1280, textAlign: "center" }}
     >
-      the gender reveal starts in Cream, then bursts into pink or blue
+      the wax seal, ribbon & lining match your theme
     </Note>
   </AbsoluteFill>
 );
@@ -337,7 +287,7 @@ const Themes: React.FC = () => (
 const STEPS: [string, string][] = [
   [
     "Order & personalize",
-    "Write your names, due date and baby's name in the box. Pick a theme.",
+    "Write your names, due date and baby's name in the boxes. Pick a theme.",
   ],
   [
     "We make your video",
@@ -427,12 +377,8 @@ const HowItWorks: React.FC = () => (
 );
 
 // ---------- Kişiselleştirme ----------
-// Telefon 520 px genişlikte: video 0,447 ölçekte (520·0,93/1080 ≈ 0,447). Oklar öğelerin yerini gösterir.
-const custom: BabyProps = {
-  ...defaultAnnouncement,
-  palette: "blush",
-  sibling: "Promoted to big sister: Lily",
-};
+// Telefon 460 px: video ölçeği 460·0,93/1080 ≈ 0,396. Oklar videodaki öğelerin yerini gösterir.
+const custom: LuxeProps = { ...girl, sibling: "Promoted to big sister: Lily" };
 const Custom: React.FC = () => (
   <AbsoluteFill>
     <Paper />
@@ -446,68 +392,71 @@ const Custom: React.FC = () => (
     <Phone
       width={460}
       props={custom}
-      frame={A.polaroid}
+      frame={R.envelope}
       rotate={-3}
       style={{ left: 470, top: 470 }}
     />
     <Phone
       width={460}
       props={custom}
-      frame={A.date}
+      frame={R.card}
       rotate={3}
       style={{ left: 1070, top: 470 }}
     />
-    <Note size={44} rotate={-3} style={{ left: 110, top: 640, width: 330 }}>
-      your ultrasound photo (or our moon)
+    <Note size={44} rotate={-3} style={{ left: 120, top: 560, width: 320 }}>
+      your names
     </Note>
-    <Pointer from={[330, 760]} to={[560, 820]} bend={-40} />
-    <Note size={44} rotate={-3} style={{ left: 150, top: 1150, width: 300 }}>
-      baby&rsquo;s name
+    <Pointer from={[330, 600]} to={[600, 640]} bend={-30} />
+    <Note size={44} rotate={-3} style={{ left: 110, top: 1060, width: 330 }}>
+      your initials on the wax seal
     </Note>
-    <Pointer from={[340, 1180]} to={[600, 1090]} bend={40} />
-    <Note size={44} rotate={3} style={{ left: 1610, top: 640, width: 320 }}>
-      your due date
+    <Pointer from={[360, 1060]} to={[670, 935]} bend={40} />
+    <Note size={44} rotate={3} style={{ left: 1600, top: 650, width: 330 }}>
+      girl or boy, in foil
     </Note>
-    <Pointer from={[1640, 720]} to={[1450, 840]} bend={-40} />
-    <Note size={44} rotate={3} style={{ left: 1610, top: 1140, width: 330 }}>
-      your names & a big sibling
+    <Pointer from={[1640, 700]} to={[1420, 800]} bend={-40} />
+    <Note size={44} rotate={3} style={{ left: 1600, top: 1120, width: 340 }}>
+      baby&rsquo;s name, due date & a big sibling
     </Note>
-    <Pointer from={[1630, 1150]} to={[1420, 1000]} bend={40} />
+    <Pointer from={[1620, 1130]} to={[1440, 950]} bend={40} />
   </AbsoluteFill>
 );
 
 // ---------- Önizleme videoları (1440x1080) ----------
 type Clip = [number, number]; // [videodaki başlangıç karesi, süre]
-const END = 60;
-const FEATURES = {
+type Mode = "reveal" | "announcement";
+const END = 45;
+const FEATURES: Record<Mode, string[]> = {
   reveal: [
-    "Your names & due date",
-    "3-2-1 countdown",
-    "Pink or blue color burst",
+    "Your initials on a wax seal",
+    "III · II · I countdown",
+    "Girl or boy in gold foil",
     "MP4 for any phone",
   ],
   announcement: [
-    "Your names & due date",
+    "Your initials on a wax seal",
     "Your ultrasound photo",
-    "5 soft color themes",
+    "Baby's name in gold foil",
     "MP4 for any phone",
   ],
 };
-const CLIPS: Record<"reveal" | "announcement", Clip[]> = {
-  reveal: [[40, 380]],
+const CLIPS: Record<Mode, Clip[]> = {
+  reveal: [
+    [20, 70],
+    [115, 100],
+    [215, 185],
+  ],
   announcement: [
-    [6, 96],
-    [104, 150],
-    [290, 90],
-    [420, 80],
+    [20, 70],
+    [95, 150],
+    [245, 120],
   ],
 };
-const total = (m: "reveal" | "announcement") =>
-  CLIPS[m].reduce((a, [, d]) => a + d, 0) + END;
+const total = (m: Mode) => CLIPS[m].reduce((a, [, d]) => a + d, 0) + END;
 
-const Preview: React.FC<{ mode: "reveal" | "announcement" }> = ({ mode }) => {
+const Preview: React.FC<{ mode: Mode }> = ({ mode }) => {
   const f = useCurrentFrame();
-  const props = mode === "reveal" ? girl : defaultAnnouncement;
+  const props = mode === "reveal" ? girl : announcement;
   const clips = CLIPS[mode];
   const endAt = total(mode) - END;
   const endIn = interpolate(f, [endAt, endAt + 14], [0, 1], clamp);
@@ -649,7 +598,7 @@ export const BabyEtsyComposition = () => (
       component={AnnouncementCover}
       {...still}
     />
-    <Composition id="BabyEtsyPinkOrBlue" component={PinkOrBlue} {...still} />
+    <Composition id="BabyEtsyGirlOrBoy" component={GirlOrBoy} {...still} />
     <Composition id="BabyEtsyThemes" component={Themes} {...still} />
     <Composition id="BabyEtsyHowItWorks" component={HowItWorks} {...still} />
     <Composition id="BabyEtsyCustom" component={Custom} {...still} />

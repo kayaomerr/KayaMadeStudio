@@ -40,7 +40,8 @@
     "menu:sample": "node scripts/restaurant-menu-video/order.mjs products/restaurant-menu-video/orders/example.json",
     "baby:music": "node scripts/baby-announcement-video/music.mjs",
     "baby:order": "node scripts/baby-announcement-video/order.mjs",
-    "baby:etsy": "remotion render BabyEtsyRevealPreview products/baby-announcement-video/listing/media/gender-reveal-video-preview.mp4 && remotion render BabyEtsyAnnouncementPreview products/baby-announcement-video/listing/media/pregnancy-announcement-video-preview.mp4 && for s in RevealCover:gender-reveal-cover AnnouncementCover:pregnancy-announcement-cover PinkOrBlue:pink-or-blue Themes:color-themes HowItWorks:how-it-works Custom:customize; do remotion still BabyEtsy${s%%:*} products/baby-announcement-video/listing/media/${s#*:}.jpg --image-format=jpeg --jpeg-quality=92; done"
+    "baby:etsy": "remotion render BabyEtsyRevealPreview products/baby-announcement-video/listing/media/gender-reveal-video-preview.mp4 && remotion render BabyEtsyAnnouncementPreview products/baby-announcement-video/listing/media/pregnancy-announcement-video-preview.mp4 && for s in RevealCover:gender-reveal-cover AnnouncementCover:pregnancy-announcement-cover GirlOrBoy:girl-or-boy Themes:color-themes HowItWorks:how-it-works Custom:customize; do remotion still BabyEtsy${s%%:*} products/baby-announcement-video/listing/media/${s#*:}.jpg --image-format=jpeg --jpeg-quality=92; done",
+    "baby:music-luxe": "node scripts/baby-announcement-video/music-luxe.mjs"
   },
   "allowScripts": {
     "esbuild": false

@@ -30,7 +30,12 @@ export const SERIF = "Playfair Display";
 export const SANS = "Inter";
 export const HAND = "Caveat";
 
-const face = (family: string, file: string, weight: string, style: "normal" | "italic" = "normal") =>
+const face = (
+  family: string,
+  file: string,
+  weight: string,
+  style: "normal" | "italic" = "normal",
+) =>
   [
     ["latin", LATIN],
     ["latin-ext", LATIN_EXT],
@@ -55,4 +60,30 @@ export const editorialFontsLoaded = Promise.all([
   ...face(SANS, "inter", "600"),
   ...face(SANS, "inter", "700"),
   ...face(HAND, "caveat", "500"),
+]);
+
+// Premium ("Old Money") bebek videoları için: Cormorant Garamond (ince serif) ve Pinyon Script
+// (davetiye el yazısı). İkisi de OFL lisanslı, Google Fonts deposundan; lisanslar public/fonts/OFL-*.txt.
+export const LUXE = "Cormorant Garamond";
+export const SCRIPT = "Pinyon Script";
+export const luxeFontsLoaded = Promise.all([
+  loadFont({
+    family: LUXE,
+    url: staticFile("fonts/cormorant-garamond-wght-normal.ttf"),
+    weight: "300 700",
+    format: "truetype",
+  }),
+  loadFont({
+    family: LUXE,
+    url: staticFile("fonts/cormorant-garamond-wght-italic.ttf"),
+    weight: "300 700",
+    style: "italic",
+    format: "truetype",
+  }),
+  loadFont({
+    family: SCRIPT,
+    url: staticFile("fonts/pinyon-script-400-normal.ttf"),
+    weight: "400",
+    format: "truetype",
+  }),
 ]);
