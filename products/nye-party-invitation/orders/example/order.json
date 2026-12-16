@@ -1,0 +1,16 @@
+{
+  "orderId": "example",
+  "kind": "party",
+  "names": "The Miller Family",
+  "date": "Thursday, December 31, 2026",
+  "time": "from eight o'clock until late",
+  "venue": "The Miller Home",
+  "city": "24 Oak Street, Denver",
+  "details": ["Black & gold attire", "Champagne toast at midnight"],
+  "rsvp": "RSVP to Sarah by December 28",
+  "theme": "midnight",
+  "photos": [
+    { "file": "sparklers.jpg", "caption": "Last year's countdown" },
+    { "file": "city.jpg", "caption": "See you at midnight" }
+  ]
+}

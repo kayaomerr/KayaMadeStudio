@@ -16,6 +16,7 @@ import { BirthdayComposition } from "./milestone-birthday-video/BirthdayVideo";
 import { BirthdayEtsyComposition } from "./milestone-birthday-video/EtsyAssets";
 import { MemorialComposition } from "./memorial-video/MemorialVideo";
 import { MemorialEtsyComposition } from "./memorial-video/EtsyAssets";
+import { PartyEtsyComposition } from "./nye-party-invitation/EtsyAssets";
 import { ValentineEtsyComposition } from "./valentine-proposal-video/EtsyAssets";
 import { GroomsmanEtsyComposition } from "./groomsman-proposal-video/EtsyAssets";
 
@@ -40,6 +41,7 @@ export const RemotionRoot: React.FC = () => {
       <BirthdayEtsyComposition />
       <MemorialComposition />
       <MemorialEtsyComposition />
+      <PartyEtsyComposition />
       <ValentineEtsyComposition />
       <GroomsmanEtsyComposition />
     </>

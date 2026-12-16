@@ -80,3 +80,8 @@ public/memorial-video/orders
 products/memorial-video/delivered
 # Müzik npm run memorial:music ile yeniden üretilir.
 public/memorial-video/*.wav
+# Yılbaşı partisi daveti: alıcı siparişleri, teslimler ve yeniden üretilen müzik git'e girmez.
+products/nye-party-invitation/orders/*
+!products/nye-party-invitation/orders/example
+products/nye-party-invitation/delivered
+public/nye-party-invitation/*.wav

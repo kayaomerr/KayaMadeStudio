@@ -6,6 +6,8 @@
 //   3. Final kartı: "We can't wait to celebrate with you", ayrıntılar (yemek, kıyafet), RSVP ve web sitesi.
 //   Nedime daveti (kind "proposal") aynı kartla "Will you be my Valentine?" (ValentineProposal)
 //   ve "Will you be my Groomsman?" (GroomsmanProposal) videoları da olur.
+//   Parti daveti (kind "party", NyePartyInvitation): ev sahipleri, altın varakla "New Year's Eve",
+//   tarih, saat, adres; finalde ayrıntılar, LCV ve gece yarısı havai fişekleri.
 // Süre: INTRO + (hold + fotoğraf sayısı) * PH + FIN. Müzik love-story-video/music.mjs --hold ile aynı zamanlarda.
 import React from "react";
 import {
@@ -97,7 +99,7 @@ const PETAL = {
   forest: "#D9BC7A",
   slate: "#C9CDD2",
 } as const;
-/** Davetiye ve nedime davetinde kartı okumak için 2 ölçü (7 sn), Save the Date'te 1 ölçü bekleme. */
+/** Davetiye, nedime ve parti davetinde kartı okumak için 2 ölçü (7 sn), Save the Date'te 1 ölçü bekleme. */
 export const holdFor = (kind: WeddingProps["kind"]) =>
   kind === "savethedate" ? 1 : 2;
 
@@ -108,7 +110,7 @@ const photoSchema = z.object({
   caption: z.string(),
 });
 export const weddingSchema = z.object({
-  kind: z.enum(["invitation", "savethedate", "proposal"]),
+  kind: z.enum(["invitation", "savethedate", "proposal", "party"]),
   names: z.string(), // "Emma & Jake"; nedime davetinde davet edilen kişi ("Sophie")
   monogram: z.string(), // boşsa isimlerden ("E & J")
   intro: z.string(), // zarfın üstündeki el yazısı
@@ -122,7 +124,7 @@ export const weddingSchema = z.object({
   details: z.array(z.string()), // final kartındaki satırlar
   rsvp: z.string(), // "Kindly reply by May 1"
   website: z.string(), // "emmaandjake.com"
-  role: z.string(), // nedime daveti: "Bridesmaid", "Maid of Honor", "Flower Girl"...
+  role: z.string(), // nedime daveti: "Bridesmaid", "Maid of Honor"...; parti: etkinlik adı ("New Year's Eve")
   signature: z.string(), // nedime daveti: final kartındaki imza ("Love, Emma")
   photos: z.array(photoSchema),
   theme: z.enum([
@@ -253,7 +255,41 @@ export const defaultGroomsman: WeddingProps = {
   theme: "midnight",
 };
 
-const mono = (p: WeddingProps) => p.monogram.trim() || initials(p.names);
+// Yılbaşı partisi daveti: isimler ev sahipleri, role etkinlik adı. Fotoğraflar isteğe bağlı.
+const PARTY = ["sparklers", "city", "snow"];
+export const defaultParty: WeddingProps = {
+  ...defaultInvitation,
+  kind: "party",
+  names: "Emma & Jake",
+  intro: "You're invited",
+  hosts: "",
+  request: "invite you to ring in the new year",
+  role: "New Year's Eve",
+  date: "Thursday, December 31, 2026",
+  time: "from eight o'clock until late",
+  venue: "The Miller Home",
+  city: "24 Oak Street, Denver",
+  closing: "Let's ring in 2027 together",
+  details: ["Black & gold attire", "Champagne toast at midnight"],
+  rsvp: "RSVP to Emma by December 28",
+  website: "",
+  signature: "",
+  photos: SAMPLE_PHOTOS.filter((ph) =>
+    PARTY.some((s) => ph.src.endsWith(`/${s}.jpg`)),
+  ).map((ph, i) => ({
+    ...ph,
+    caption: ["Last year's countdown", "City lights", "Winter nights"][i] ?? "",
+  })),
+  theme: "noir",
+  musicSrc: "nye-party-invitation/party-3.wav",
+};
+
+const mono = (p: WeddingProps) =>
+  p.monogram.trim() ||
+  // Parti davetinde ev sahibi bir aile ya da şirketse mühürde yılın kısaltması.
+  (p.kind === "party" && splitNames(p.names).length !== 2
+    ? "'27"
+    : initials(p.names));
 
 const late = (f: number, at: number, k: number) => ({
   opacity: ease(f, at + k * 10, at + 26 + k * 10),
@@ -422,6 +458,132 @@ const InvitationCard: React.FC<{ p: WeddingProps; write: number }> = ({
             )}
             {p.city && (
               <div style={{ ...italic(32, SOFT_ON_CARD), marginTop: 4 }}>
+                {p.city}
+              </div>
+            )}
+          </div>
+        )}
+      </Column>
+    </CardShell>
+  );
+};
+
+// ---------- Yılbaşı partisi daveti kartı ----------
+const PartyCard: React.FC<{ p: WeddingProps; write: number }> = ({
+  p,
+  write,
+}) => {
+  const f = useCurrentFrame();
+  const after = write + 46;
+  const name = p.role.trim() || "New Year's Eve";
+  const oneSize = fitOneLine(name, {
+    max: 112,
+    min: 40,
+    width: CW - 180,
+    weight: 400,
+    family: SCRIPT,
+  });
+  // Sığıyorsa tek satır ("New Year's Eve"), uzun adlar iki satıra bölünür.
+  const event = oneSize >= 84 ? [name] : twoLines(name);
+  const eventSize = Math.min(
+    ...event.map((s) =>
+      fitOneLine(s, {
+        max: 124,
+        min: 60,
+        width: CW - 180,
+        weight: 400,
+        family: SCRIPT,
+      }),
+    ),
+  );
+  // SmallCaps geniş harf aralıklı: tarih satırıyla aynı kaba ölçü.
+  const hostSize = Math.min(34, Math.floor(620 / (p.names.length * 0.87)));
+  return (
+    <CardShell>
+      <Column>
+        <div style={{ opacity: ease(f, write - 30, write) }}>
+          <Monogram text={mono(p)} color={INK_ON_CARD} />
+        </div>
+        {p.names && (
+          <SmallCaps
+            size={hostSize}
+            color={INK_ON_CARD}
+            style={{
+              whiteSpace: "nowrap",
+              marginTop: 30,
+              opacity: ease(f, write - 20, write + 10),
+            }}
+          >
+            {p.names}
+          </SmallCaps>
+        )}
+        {p.request && (
+          <div
+            style={{
+              ...italic(p.request.length > 44 ? 30 : 34, SOFT_ON_CARD),
+              opacity: ease(f, write - 14, write + 16),
+              marginTop: 6,
+              maxWidth: 600,
+            }}
+          >
+            {p.request}
+          </div>
+        )}
+        <div style={{ position: "relative", marginTop: 16 }}>
+          <WriteOn p={ease(f, write, write + 44, io)}>
+            <div
+              style={{
+                fontFamily: SCRIPT,
+                fontSize: eventSize,
+                lineHeight: 1.12,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              {event.map((l, i) => (
+                <Foil key={i} shine={write + 50 + i * 8}>
+                  {l}
+                </Foil>
+              ))}
+            </div>
+          </WriteOn>
+          <Glints
+            at={write + 56}
+            spots={[
+              [-30, 40, 32],
+              [CW - 320, eventSize * 1.6, 28],
+            ]}
+          />
+        </div>
+        <Divider style={{ ...late(f, after, 0), marginTop: 24 }} />
+        <SmallCaps
+          size={Math.min(30, Math.floor(640 / (p.date.length * 0.87)))}
+          color={INK_ON_CARD}
+          style={{ ...late(f, after, 1), marginTop: 20, whiteSpace: "nowrap" }}
+        >
+          {p.date}
+        </SmallCaps>
+        {p.time && (
+          <div style={{ ...italic(32, SOFT_ON_CARD), ...late(f, after, 2) }}>
+            {p.time}
+          </div>
+        )}
+        {(p.venue || p.city) && (
+          <div style={{ ...late(f, after, 3), marginTop: 20 }}>
+            {p.venue && (
+              <SmallCaps
+                size={Math.min(28, Math.floor(620 / (p.venue.length * 0.87)))}
+                color={INK_ON_CARD}
+                style={{ whiteSpace: "nowrap" }}
+              >
+                {p.venue}
+              </SmallCaps>
+            )}
+            {p.city && (
+              <div
+                style={{ ...italic(32, SOFT_ON_CARD), marginTop: 4, maxWidth: 620 }}
+              >
                 {p.city}
               </div>
             )}
@@ -705,12 +867,15 @@ export const WeddingVideo: React.FC<WeddingProps> = (p) => {
   const hold = holdFor(p.kind);
   const total = durationFor(p.photos.length, hold);
   const invite = p.kind === "invitation";
+  const party = p.kind === "party";
   const title =
     p.kind === "proposal"
       ? `Will you be my ${p.role.trim() || "Bridesmaid"}?`
-      : invite
-        ? "The Wedding of"
-        : "Save the Date";
+      : party
+        ? p.role.trim() || "New Year's Eve"
+        : invite
+          ? "The Wedding of"
+          : "Save the Date";
   return (
     <AbsoluteFill style={{ background: WEDDING_THEMES[p.theme].bg }}>
       {ready && (
@@ -727,13 +892,15 @@ export const WeddingVideo: React.FC<WeddingProps> = (p) => {
             cover: (write) =>
               p.kind === "proposal" ? (
                 <ProposalCard p={p} write={write} />
+              ) : party ? (
+                <PartyCard p={p} write={write} />
               ) : invite ? (
                 <InvitationCard p={p} write={write} />
               ) : (
                 <SaveTheDateCard p={p} write={write} />
               ),
             finale: (write) => <DetailsCard p={p} write={write} />,
-            fireworks: false,
+            fireworks: party,
           }}
         />
       )}
@@ -813,6 +980,17 @@ export const WeddingComposition = () => (
       height={H}
       schema={weddingSchema}
       defaultProps={defaultGroomsman}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="NyePartyInvitation"
+      component={WeddingVideo}
+      durationInFrames={durationFor(3, 2)}
+      fps={FPS}
+      width={W}
+      height={H}
+      schema={weddingSchema}
+      defaultProps={defaultParty}
       calculateMetadata={calculateMetadata}
     />
   </Folder>

@@ -36,6 +36,8 @@
     "wedding:order": "node scripts/wedding-invitation-video/order.mjs",
     "wedding:music": "node scripts/love-story-video/music.mjs 4 public/wedding-invitation-video/invitation-4.wav --hold=2 && node scripts/love-story-video/music.mjs 4 public/wedding-invitation-video/savethedate-4.wav --hold=1",
     "valentine:order": "node scripts/wedding-invitation-video/order.mjs",
+    "party:order": "node scripts/wedding-invitation-video/order.mjs",
+    "party:music": "node scripts/love-story-video/music.mjs 3 public/nye-party-invitation/party-3.wav --hold=2 --newyear",
     "groomsman:order": "node scripts/wedding-invitation-video/order.mjs",
     "groomsman:samples": "for s in lake desert field coast; do remotion still LoveSamplePhoto public/groomsman-proposal-video/samples/$s.jpg --props=\"{\\\"scene\\\":\\\"$s\\\",\\\"buddies\\\":true}\" --image-format=jpeg --jpeg-quality=88; done",
     "memorial:order": "node scripts/memorial-video/order.mjs",

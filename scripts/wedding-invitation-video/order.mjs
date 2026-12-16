@@ -8,7 +8,7 @@
 //
 // order.json alanları:
 //   orderId    Etsy sipariş numarası
-//   kind       invitation | savethedate | proposal | valentine | groomsman (varsayılan invitation; proposal = nedime daveti)
+//   kind       invitation | savethedate | proposal | valentine | groomsman | party (varsayılan invitation; proposal = nedime daveti)
 //   names      "Emma & Jake"                                 (zorunlu; mühürde "E & J")
 //   monogram   mühür harfleri                                (varsayılan isimlerden)
 //   date       davetiye: "Saturday, June 12, 2027"; save the date: "06 · 12 · 2027" (zorunlu)
@@ -41,6 +41,15 @@
 // "Will you be my Groomsman?" (kind "groomsman", bkz. products/groomsman-proposal-video/orders/example):
 //   nedime davetiyle aynı alanlar; role varsayılan "Groomsman" ("Best Man", "Usher"…), theme varsayılan
 //   midnight (forest ve slate da var). Çıktı products/groomsman-proposal-video/delivered/ altına.
+// Yılbaşı partisi daveti (kind "party", bkz. products/nye-party-invitation/orders/example):
+//   names      ev sahipleri, ör. "Emma & Jake" ya da "The Miller Family" (zorunlu; "&" yoksa mühürde "'27")
+//   request    isimlerin altındaki satır (varsayılan "invite you to ring in the new year")
+//   role       altın varakla etkinlik adı (varsayılan "New Year's Eve")
+//   date, time, venue (yer adı), city (adres)             (date zorunlu)
+//   closing    final kartı başlığı (varsayılan "Let's ring in <yeni yıl> together")
+//   details    ör. ["Black & gold attire", "Champagne toast at midnight"]; rsvp ör. "RSVP to Emma by Dec 28"
+//   fotoğraflar isteğe bağlı, en fazla 6; theme varsayılan noir. Müzik finalde "Auld Lang Syne" ve havai fişek.
+//   Çıktı products/nye-party-invitation/delivered/ altına.
 // JSON'dan sonraki ek argümanlar remotion render'a aynen geçer (ör. --browser-executable=...).
 //
 // Alıcı fotoğrafları ve bilgileri özel veridir: orders/ ve public/wedding-invitation-video/orders git'e girmez.
@@ -91,18 +100,28 @@ const id = idBase.replace(/[^\w-]/g, "_");
 
 const kind = s(order.kind).toLowerCase() || "invitation";
 if (
-  !["invitation", "savethedate", "proposal", "valentine", "groomsman"].includes(
-    kind,
-  )
+  ![
+    "invitation",
+    "savethedate",
+    "proposal",
+    "valentine",
+    "groomsman",
+    "party",
+  ].includes(kind)
 )
   fail(
-    `kind invitation, savethedate, proposal, valentine ya da groomsman olmalı (gelen: "${order.kind}")`,
+    `kind invitation, savethedate, proposal, valentine, groomsman ya da party olmalı (gelen: "${order.kind}")`,
   );
+const party = kind === "party";
 const invite = kind === "invitation";
+// Yeni yıl: Temmuz'dan sonra gelecek yıl ("Let's ring in 2027 together").
+const newYear = new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0);
 const valentine = kind === "valentine";
 const groomsman = kind === "groomsman";
 const proposal = kind === "proposal" || valentine || groomsman;
-const product = valentine
+const product = party
+  ? "nye-party-invitation"
+  : valentine
   ? "valentine-proposal-video"
   : groomsman
     ? "groomsman-proposal-video"
@@ -133,7 +152,7 @@ const THEMES = [
 ];
 const theme =
   s(order.theme).toLowerCase() ||
-  (valentine ? "rouge" : groomsman ? "midnight" : "ivory");
+  (valentine ? "rouge" : groomsman ? "midnight" : party ? "noir" : "ivory");
 if (!THEMES.includes(theme))
   fail(
     `theme şunlardan biri olmalı: ${THEMES.join(", ")} (gelen: "${order.theme}")`,
@@ -151,7 +170,7 @@ for (const [k, max] of [
   ["city", 32],
   ["rsvp", 36],
   ["website", 32],
-  ["role", 20],
+  ["role", party ? 26 : 20],
   ["signature", 30],
 ])
   if (s(order[k]).length > max)
@@ -173,7 +192,9 @@ if (Array.isArray(order.photos)) {
     : [];
   list = files.map((file, i) => ({ file, caption: s(caps[i]) }));
 }
-if (list.length > 10) fail(`${list.length} fotoğraf var; en fazla 10.`);
+const maxPhotos = party ? 6 : 10;
+if (list.length > maxPhotos)
+  fail(`${list.length} fotoğraf var; en fazla ${maxPhotos}.`);
 for (const p of list)
   if (!existsSync(join(dir, p.file)))
     fail(`Fotoğraf bulunamadı: ${join(dir, p.file)}`);
@@ -221,6 +242,7 @@ if (music)
       String(photos.length),
       join("public", musicSrc),
       `--hold=${hold}`,
+      ...(party ? ["--newyear"] : []),
     ],
     { stdio: "inherit" },
   );
@@ -231,7 +253,7 @@ const props = {
   monogram: s(order.monogram),
   intro:
     s(order.intro) ||
-    (invite
+    (invite || party
       ? "You're invited"
       : proposal
         ? "A little question for you"
@@ -240,16 +262,20 @@ const props = {
   request: invite
     ? (order.request ??
       "request the pleasure of your company at the celebration of their marriage")
-    : "",
+    : party
+      ? (order.request ?? "invite you to ring in the new year")
+      : "",
   date,
-  time: invite ? s(order.time) : "",
-  venue: invite ? s(order.venue) : "",
+  time: invite || party ? s(order.time) : "",
+  venue: invite || party ? s(order.venue) : "",
   city: s(order.city),
   closing:
     s(order.closing) ||
     (invite
       ? "We can't wait to celebrate with you"
-      : valentine
+      : party
+        ? `Let's ring in ${newYear} together`
+        : valentine
         ? "Forever yours"
         : proposal
           ? "I can't say I do without you"
@@ -262,7 +288,9 @@ const props = {
   role: proposal
     ? s(order.role) ||
       (valentine ? "Valentine" : groomsman ? "Groomsman" : "Bridesmaid")
-    : "",
+    : party
+      ? s(order.role) || "New Year's Eve"
+      : "",
   signature: proposal ? signature : "",
   photos,
   theme,
@@ -276,7 +304,7 @@ writeFileSync(propsFile, JSON.stringify(props, null, 2));
 const outFile = `products/${product}/delivered/${id}.mp4`;
 const seconds = (300 + (hold + photos.length) * 105 + 300) / 30;
 console.log(
-  `${invite ? "Davetiye" : valentine ? "Valentine" : groomsman ? "Sağdıç daveti" : proposal ? "Nedime daveti" : "Save the Date"} · ${names} · ${theme} · ${photos.length} fotoğraf · ${seconds.toFixed(0)} sn`,
+  `${party ? "Yılbaşı daveti" : invite ? "Davetiye" : valentine ? "Valentine" : groomsman ? "Sağdıç daveti" : proposal ? "Nedime daveti" : "Save the Date"} · ${names} · ${theme} · ${photos.length} fotoğraf · ${seconds.toFixed(0)} sn`,
 );
 try {
   execFileSync(
@@ -284,7 +312,9 @@ try {
     [
       "remotion",
       "render",
-      invite
+      party
+        ? "NyePartyInvitation"
+        : invite
         ? "WeddingInvitation"
         : valentine
           ? "ValentineProposal"
