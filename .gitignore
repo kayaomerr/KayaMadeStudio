@@ -90,3 +90,5 @@ products/birthday-party-invitation/orders/*
 !products/birthday-party-invitation/orders/example
 products/birthday-party-invitation/delivered
 public/birthday-party-invitation/*.wav
+# Frame TV sanatı: alıcıya giden 4K dosyalar npm run frame:export ile yeniden üretilir.
+products/frame-tv-art/files
