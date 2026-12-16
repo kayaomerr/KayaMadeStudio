@@ -1,0 +1,17 @@
+{
+  "orderId": "example",
+  "kind": "birthday",
+  "names": "Olivia",
+  "age": 40,
+  "date": "Saturday, April 17, 2027",
+  "time": "from seven o'clock in the evening",
+  "venue": "Bella Vista Garden",
+  "city": "18 Harbor Road, San Diego",
+  "details": ["Garden party chic", "Dinner, drinks & dancing"],
+  "rsvp": "RSVP to Mark by April 5",
+  "theme": "sage",
+  "photos": [
+    { "file": "balloons.jpg", "caption": "Up, up and away" },
+    { "file": "dinner.jpg", "caption": "Forty looks good on you" }
+  ]
+}

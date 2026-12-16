@@ -85,3 +85,8 @@ products/nye-party-invitation/orders/*
 !products/nye-party-invitation/orders/example
 products/nye-party-invitation/delivered
 public/nye-party-invitation/*.wav
+# Doğum günü partisi daveti: alıcı siparişleri, teslimler ve yeniden üretilen müzik git'e girmez.
+products/birthday-party-invitation/orders/*
+!products/birthday-party-invitation/orders/example
+products/birthday-party-invitation/delivered
+public/birthday-party-invitation/*.wav

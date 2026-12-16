@@ -36,6 +36,8 @@
     "wedding:order": "node scripts/wedding-invitation-video/order.mjs",
     "wedding:music": "node scripts/love-story-video/music.mjs 4 public/wedding-invitation-video/invitation-4.wav --hold=2 && node scripts/love-story-video/music.mjs 4 public/wedding-invitation-video/savethedate-4.wav --hold=1",
     "valentine:order": "node scripts/wedding-invitation-video/order.mjs",
+    "bdayparty:order": "node scripts/wedding-invitation-video/order.mjs",
+    "bdayparty:music": "node scripts/love-story-video/music.mjs 3 public/birthday-party-invitation/birthday-party-3.wav --hold=2 --birthday",
     "party:order": "node scripts/wedding-invitation-video/order.mjs",
     "party:music": "node scripts/love-story-video/music.mjs 3 public/nye-party-invitation/party-3.wav --hold=2 --newyear",
     "groomsman:order": "node scripts/wedding-invitation-video/order.mjs",

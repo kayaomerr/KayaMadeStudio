@@ -8,6 +8,9 @@
 //   ve "Will you be my Groomsman?" (GroomsmanProposal) videoları da olur.
 //   Parti daveti (kind "party", NyePartyInvitation): ev sahipleri, altın varakla "New Year's Eve",
 //   tarih, saat, adres; finalde ayrıntılar, LCV ve gece yarısı havai fişekleri.
+//   Doğum günü partisi daveti (kind "party", party "birthday", BirthdayPartyInvitation): mühürde yaş,
+//   üstte "Join us to celebrate", altın varakla "Emma's 30th Birthday"; finalde "Happy Birthday" melodisi
+//   sığsın diye video PARTY_TAIL kadar uzar (music.mjs --birthday ile aynı).
 // Süre: INTRO + (hold + fotoğraf sayısı) * PH + FIN. Müzik love-story-video/music.mjs --hold ile aynı zamanlarda.
 import React from "react";
 import {
@@ -102,6 +105,11 @@ const PETAL = {
 /** Davetiye, nedime ve parti davetinde kartı okumak için 2 ölçü (7 sn), Save the Date'te 1 ölçü bekleme. */
 export const holdFor = (kind: WeddingProps["kind"]) =>
   kind === "savethedate" ? 1 : 2;
+/** Doğum günü partisi davetinde "Happy Birthday" melodisi için 3 sn (BirthdayVideo TAIL ile aynı). */
+export const PARTY_TAIL = 90;
+export const weddingDuration = (p: WeddingProps) =>
+  durationFor(p.photos.length, holdFor(p.kind)) +
+  (p.kind === "party" && p.party === "birthday" ? PARTY_TAIL : 0);
 
 const photoSchema = z.object({
   src: z.string(),
@@ -111,6 +119,7 @@ const photoSchema = z.object({
 });
 export const weddingSchema = z.object({
   kind: z.enum(["invitation", "savethedate", "proposal", "party"]),
+  party: z.enum(["newyear", "birthday"]), // yalnızca kind "party" için
   names: z.string(), // "Emma & Jake"; nedime davetinde davet edilen kişi ("Sophie")
   monogram: z.string(), // boşsa isimlerden ("E & J")
   intro: z.string(), // zarfın üstündeki el yazısı
@@ -150,6 +159,7 @@ const samplePhotos = SAMPLE_PHOTOS.filter((ph) =>
 
 export const defaultInvitation: WeddingProps = {
   kind: "invitation",
+  party: "newyear",
   names: "Emma & Jake",
   monogram: "",
   intro: "You're invited",
@@ -282,6 +292,33 @@ export const defaultParty: WeddingProps = {
   })),
   theme: "noir",
   musicSrc: "nye-party-invitation/party-3.wav",
+};
+
+// Doğum günü partisi daveti: mühürde yaş, üst satır hosts, altın varakla role.
+const BDAY = ["balloons", "dinner", "sparklers"];
+export const defaultBirthdayParty: WeddingProps = {
+  ...defaultParty,
+  party: "birthday",
+  names: "Emma",
+  monogram: "30",
+  hosts: "Join us to celebrate",
+  request: "",
+  role: "Emma's 30th Birthday",
+  date: "Saturday, March 13, 2027",
+  time: "from seven o'clock in the evening",
+  venue: "The Rooftop at Hotel Max",
+  city: "620 Second Avenue, Seattle",
+  closing: "Can't wait to celebrate with you",
+  details: ["Cocktail attire", "Dinner, drinks & dancing"],
+  rsvp: "RSVP to Jake by March 1",
+  photos: SAMPLE_PHOTOS.filter((ph) =>
+    BDAY.some((s) => ph.src.endsWith(`/${s}.jpg`)),
+  ).map((ph, i) => ({
+    ...ph,
+    caption: ["Up, up and away", "Dinner with the girls", "Cheers to 30"][i] ?? "",
+  })),
+  theme: "blush",
+  musicSrc: "birthday-party-invitation/birthday-party-3.wav",
 };
 
 const mono = (p: WeddingProps) =>
@@ -483,8 +520,15 @@ const PartyCard: React.FC<{ p: WeddingProps; write: number }> = ({
     weight: 400,
     family: SCRIPT,
   });
-  // Sığıyorsa tek satır ("New Year's Eve"), uzun adlar iki satıra bölünür.
-  const event = oneSize >= 84 ? [name] : twoLines(name);
+  // Sığıyorsa tek satır ("New Year's Eve"), uzun adlar iki satıra bölünür;
+  // "Olivia's 40th Birthday" gibi adlar "Birthday" kelimesinden önce bölünür.
+  const bdaySplit = name.match(/^(.+?)\s+(Birthday\b.*)$/i);
+  const event =
+    oneSize >= 84
+      ? [name]
+      : bdaySplit && bdaySplit[1].length <= 22
+        ? [bdaySplit[1], bdaySplit[2]]
+        : twoLines(name);
   const eventSize = Math.min(
     ...event.map((s) =>
       fitOneLine(s, {
@@ -497,14 +541,16 @@ const PartyCard: React.FC<{ p: WeddingProps; write: number }> = ({
     ),
   );
   // SmallCaps geniş harf aralıklı: tarih satırıyla aynı kaba ölçü.
-  const hostSize = Math.min(34, Math.floor(620 / (p.names.length * 0.87)));
+  // Üst satır: doğum gününde "Join us to celebrate" (hosts), yılbaşında ev sahipleri (names).
+  const top = p.hosts.trim() || p.names;
+  const hostSize = Math.min(34, Math.floor(620 / (top.length * 0.87)));
   return (
     <CardShell>
       <Column>
         <div style={{ opacity: ease(f, write - 30, write) }}>
           <Monogram text={mono(p)} color={INK_ON_CARD} />
         </div>
-        {p.names && (
+        {top && (
           <SmallCaps
             size={hostSize}
             color={INK_ON_CARD}
@@ -514,7 +560,7 @@ const PartyCard: React.FC<{ p: WeddingProps; write: number }> = ({
               opacity: ease(f, write - 20, write + 10),
             }}
           >
-            {p.names}
+            {top}
           </SmallCaps>
         )}
         {p.request && (
@@ -865,7 +911,7 @@ const DetailsCard: React.FC<{ p: WeddingProps; write: number }> = ({
 export const WeddingVideo: React.FC<WeddingProps> = (p) => {
   const ready = useFontsReady(luxeFontsLoaded);
   const hold = holdFor(p.kind);
-  const total = durationFor(p.photos.length, hold);
+  const total = weddingDuration(p);
   const invite = p.kind === "invitation";
   const party = p.kind === "party";
   const title =
@@ -921,7 +967,7 @@ export const WeddingVideo: React.FC<WeddingProps> = (p) => {
 const calculateMetadata: CalculateMetadataFunction<WeddingProps> = async ({
   props,
 }) => ({
-  durationInFrames: durationFor(props.photos.length, holdFor(props.kind)),
+  durationInFrames: weddingDuration(props),
   props: { ...props, photos: await Promise.all(props.photos.map(measure)) },
 });
 
@@ -991,6 +1037,17 @@ export const WeddingComposition = () => (
       height={H}
       schema={weddingSchema}
       defaultProps={defaultParty}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="BirthdayPartyInvitation"
+      component={WeddingVideo}
+      durationInFrames={durationFor(3, 2) + PARTY_TAIL}
+      fps={FPS}
+      width={W}
+      height={H}
+      schema={weddingSchema}
+      defaultProps={defaultBirthdayParty}
       calculateMetadata={calculateMetadata}
     />
   </Folder>

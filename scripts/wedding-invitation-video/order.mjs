@@ -8,7 +8,8 @@
 //
 // order.json alanları:
 //   orderId    Etsy sipariş numarası
-//   kind       invitation | savethedate | proposal | valentine | groomsman | party (varsayılan invitation; proposal = nedime daveti)
+//   kind       invitation | savethedate | proposal | valentine | groomsman | party | birthday
+//              (varsayılan invitation; proposal = nedime daveti, party = yılbaşı partisi, birthday = doğum günü partisi)
 //   names      "Emma & Jake"                                 (zorunlu; mühürde "E & J")
 //   monogram   mühür harfleri                                (varsayılan isimlerden)
 //   date       davetiye: "Saturday, June 12, 2027"; save the date: "06 · 12 · 2027" (zorunlu)
@@ -50,6 +51,15 @@
 //   details    ör. ["Black & gold attire", "Champagne toast at midnight"]; rsvp ör. "RSVP to Emma by Dec 28"
 //   fotoğraflar isteğe bağlı, en fazla 6; theme varsayılan noir. Müzik finalde "Auld Lang Syne" ve havai fişek.
 //   Çıktı products/nye-party-invitation/delivered/ altına.
+// Doğum günü partisi daveti (kind "birthday", bkz. products/birthday-party-invitation/orders/example):
+//   names      doğum günü olan kişi, ör. "Emma"             (zorunlu)
+//   age        yaş, ör. 30: mühürde "30", başlık "Emma's 30th Birthday" (isteğe bağlı)
+//   role       altın varakla başlık (varsayılan yukarıdaki; ör. "Surprise Party for Emma")
+//   hosts      kartın üst satırı (varsayılan "Join us to celebrate")
+//   date, time, venue, city, details, rsvp: yılbaşı partisiyle aynı. closing varsayılan
+//   "Can't wait to celebrate with you". Fotoğraf en fazla 6, theme varsayılan blush
+//   (ivory, sage, noir, midnight da var). Müzik finalde "Happy Birthday"; video 3 sn uzar.
+//   Çıktı products/birthday-party-invitation/delivered/ altına.
 // JSON'dan sonraki ek argümanlar remotion render'a aynen geçer (ör. --browser-executable=...).
 //
 // Alıcı fotoğrafları ve bilgileri özel veridir: orders/ ve public/wedding-invitation-video/orders git'e girmez.
@@ -107,19 +117,31 @@ if (
     "valentine",
     "groomsman",
     "party",
+    "birthday",
   ].includes(kind)
 )
   fail(
-    `kind invitation, savethedate, proposal, valentine, groomsman ya da party olmalı (gelen: "${order.kind}")`,
+    `kind invitation, savethedate, proposal, valentine, groomsman, party ya da birthday olmalı (gelen: "${order.kind}")`,
   );
-const party = kind === "party";
+const bday = kind === "birthday";
+const party = kind === "party" || bday; // ikisi de WeddingVideo'da kind "party"
+const ordinal = (n) =>
+  n +
+  (n % 100 >= 11 && n % 100 <= 13
+    ? "th"
+    : ["th", "st", "nd", "rd"][n % 10] || "th");
+const age = order.age === undefined || order.age === "" ? null : Number(order.age);
+if (bday && age !== null && (!Number.isInteger(age) || age < 1 || age > 120))
+  fail(`age 1-120 arası tam sayı olmalı (gelen: "${order.age}")`);
 const invite = kind === "invitation";
 // Yeni yıl: Temmuz'dan sonra gelecek yıl ("Let's ring in 2027 together").
 const newYear = new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0);
 const valentine = kind === "valentine";
 const groomsman = kind === "groomsman";
 const proposal = kind === "proposal" || valentine || groomsman;
-const product = party
+const product = bday
+  ? "birthday-party-invitation"
+  : party
   ? "nye-party-invitation"
   : valentine
   ? "valentine-proposal-video"
@@ -152,7 +174,15 @@ const THEMES = [
 ];
 const theme =
   s(order.theme).toLowerCase() ||
-  (valentine ? "rouge" : groomsman ? "midnight" : party ? "noir" : "ivory");
+  (valentine
+    ? "rouge"
+    : groomsman
+      ? "midnight"
+      : bday
+        ? "blush"
+        : party
+          ? "noir"
+          : "ivory");
 if (!THEMES.includes(theme))
   fail(
     `theme şunlardan biri olmalı: ${THEMES.join(", ")} (gelen: "${order.theme}")`,
@@ -170,7 +200,7 @@ for (const [k, max] of [
   ["city", 32],
   ["rsvp", 36],
   ["website", 32],
-  ["role", party ? 26 : 20],
+  ["role", bday ? 34 : party ? 26 : 20],
   ["signature", 30],
 ])
   if (s(order[k]).length > max)
@@ -242,15 +272,16 @@ if (music)
       String(photos.length),
       join("public", musicSrc),
       `--hold=${hold}`,
-      ...(party ? ["--newyear"] : []),
+      ...(bday ? ["--birthday"] : party ? ["--newyear"] : []),
     ],
     { stdio: "inherit" },
   );
 
 const props = {
-  kind: proposal ? "proposal" : kind,
+  kind: proposal ? "proposal" : party ? "party" : kind,
+  party: bday ? "birthday" : "newyear",
   names,
-  monogram: s(order.monogram),
+  monogram: s(order.monogram) || (bday && age !== null ? String(age) : ""),
   intro:
     s(order.intro) ||
     (invite || party
@@ -258,13 +289,19 @@ const props = {
       : proposal
         ? "A little question for you"
         : "Mark your calendar"),
-  hosts: invite ? (order.hosts ?? "Together with their families") : "",
+  hosts: invite
+    ? (order.hosts ?? "Together with their families")
+    : bday
+      ? (order.hosts ?? "Join us to celebrate")
+      : "",
   request: invite
     ? (order.request ??
       "request the pleasure of your company at the celebration of their marriage")
-    : party
-      ? (order.request ?? "invite you to ring in the new year")
-      : "",
+    : bday
+      ? s(order.request)
+      : party
+        ? (order.request ?? "invite you to ring in the new year")
+        : "",
   date,
   time: invite || party ? s(order.time) : "",
   venue: invite || party ? s(order.venue) : "",
@@ -273,7 +310,9 @@ const props = {
     s(order.closing) ||
     (invite
       ? "We can't wait to celebrate with you"
-      : party
+      : bday
+        ? "Can't wait to celebrate with you"
+        : party
         ? `Let's ring in ${newYear} together`
         : valentine
         ? "Forever yours"
@@ -288,9 +327,14 @@ const props = {
   role: proposal
     ? s(order.role) ||
       (valentine ? "Valentine" : groomsman ? "Groomsman" : "Bridesmaid")
-    : party
-      ? s(order.role) || "New Year's Eve"
-      : "",
+    : bday
+      ? s(order.role) ||
+        (age !== null
+          ? `${names}'s ${ordinal(age)} Birthday`
+          : `${names}'s Birthday`)
+      : party
+        ? s(order.role) || "New Year's Eve"
+        : "",
   signature: proposal ? signature : "",
   photos,
   theme,
@@ -302,9 +346,10 @@ mkdirSync(`products/${product}/delivered`, { recursive: true });
 const propsFile = `products/${product}/delivered/${id}.props.json`;
 writeFileSync(propsFile, JSON.stringify(props, null, 2));
 const outFile = `products/${product}/delivered/${id}.mp4`;
-const seconds = (300 + (hold + photos.length) * 105 + 300) / 30;
+// WeddingVideo.tsx weddingDuration ile aynı (doğum gününde PARTY_TAIL 90 kare).
+const seconds = (300 + (hold + photos.length) * 105 + 300 + (bday ? 90 : 0)) / 30;
 console.log(
-  `${party ? "Yılbaşı daveti" : invite ? "Davetiye" : valentine ? "Valentine" : groomsman ? "Sağdıç daveti" : proposal ? "Nedime daveti" : "Save the Date"} · ${names} · ${theme} · ${photos.length} fotoğraf · ${seconds.toFixed(0)} sn`,
+  `${bday ? "Doğum günü daveti" : party ? "Yılbaşı daveti" : invite ? "Davetiye" : valentine ? "Valentine" : groomsman ? "Sağdıç daveti" : proposal ? "Nedime daveti" : "Save the Date"} · ${names} · ${theme} · ${photos.length} fotoğraf · ${seconds.toFixed(0)} sn`,
 );
 try {
   execFileSync(
@@ -312,7 +357,9 @@ try {
     [
       "remotion",
       "render",
-      party
+      bday
+        ? "BirthdayPartyInvitation"
+        : party
         ? "NyePartyInvitation"
         : invite
         ? "WeddingInvitation"
