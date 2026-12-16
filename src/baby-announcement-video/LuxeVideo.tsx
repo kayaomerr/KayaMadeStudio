@@ -719,17 +719,19 @@ const FLAKES = Array.from({ length: 46 }, (_, i) => ({
   petal: i % 3 === 0,
   shape: Array.from({ length: 5 }, (_, k) => 30 + rand(i * 7 + k, 36) * 40),
 }));
-export const Drift: React.FC<{ start: number; petal: string }> = ({
-  start,
-  petal,
-}) => {
+/** onlyPetals: altın varak kırıntıları olmadan, yalnızca yapraklar (anma videosu). */
+export const Drift: React.FC<{
+  start: number;
+  petal: string;
+  onlyPetals?: boolean;
+}> = ({ start, petal, onlyPetals = false }) => {
   const f = useCurrentFrame() - start;
   if (f < 0) return null;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {FLAKES.map((p, i) => {
         const t = f - p.delay * 0.6;
-        if (t < 0) return null;
+        if (t < 0 || (onlyPetals && !p.petal)) return null;
         const y = -60 + t * p.speed;
         if (y > H + 60) return null;
         const x = p.x + Math.sin(t / 26 + i) * 50;

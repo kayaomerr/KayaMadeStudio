@@ -9,7 +9,9 @@
 //   --hold=k    fotoğraflardan önce k ölçü kart bekler (düğün davetiyesi): aynı müzik, baskı sesleri olmadan
 //   --birthday  yaş dönümü videosu: finalde "Happy Birthday" melodisi (1893, kamu malı); müzik 3 sn uzar
 //               (src/milestone-birthday-video/BirthdayVideo.tsx içindeki TAIL)
-// Kullanım: node scripts/love-story-video/music.mjs <fotoğraf sayısı> [çıktı.wav] [--newyear] [--birthday] [--hold=k]
+//   --memorial  anma videosu: aynı ezgi daha sakin; seyrek arpej, oktav sıçraması yok, timpani yok,
+//               çanlar yumuşak, sessizce kapanan final
+// Kullanım: node scripts/love-story-video/music.mjs <fotoğraf sayısı> [çıktı.wav] [--newyear] [--birthday] [--memorial] [--hold=k]
 //   varsayılan çıktı public/love-story-video/love-<n>.wav (yılbaşında year-<n>.wav)
 import { make } from "../lib/synth.mjs";
 
@@ -18,6 +20,8 @@ const FR = (f) => f / 30;
 const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const NEWYEAR = process.argv.includes("--newyear");
 const BIRTHDAY = process.argv.includes("--birthday");
+const MEMORIAL = process.argv.includes("--memorial");
+const CHIME = MEMORIAL ? 0.45 : 1; // anma videosunda çanlar daha kısık
 const HOLD = Number(
   (process.argv.find((a) => a.startsWith("--hold=")) || "--hold=0").slice(7),
 );
@@ -31,7 +35,7 @@ if (
   n + HOLD < 1
 ) {
   console.error(
-    "Kullanım: node scripts/love-story-video/music.mjs <fotoğraf sayısı 0-40> [çıktı.wav] [--newyear] [--birthday] [--hold=k]",
+    "Kullanım: node scripts/love-story-video/music.mjs <fotoğraf sayısı 0-40> [çıktı.wav] [--newyear] [--birthday] [--memorial] [--hold=k]",
   );
   process.exit(1);
 }
@@ -121,7 +125,7 @@ const W0 = FR(T.write);
   m.piano(W0 + k * 0.03, note, 0.07, (k - 3) * 0.1, 4),
 );
 [77, 81, 84, 89, 93].forEach((note, k) =>
-  m.chime(W0 + 0.05 + k * 0.07, note, 0.04, (k - 2) * 0.15),
+  m.chime(W0 + 0.05 + k * 0.07, note, 0.04 * CHIME, (k - 2) * 0.15),
 );
 m.strings(W0, [41, 53, 60, 65, 69], FR(T.intro) - W0 + 0.4, 0.1, 0.15, 1.2);
 [
@@ -141,7 +145,8 @@ for (let i = 0; i < HOLD + n; i++) {
     m.piano(t0 + BEAT, ch.bass + 12, 0.05, -0.1, 2.4); // baskı masaya iner
     m.paper(t0 + 0.25, 0.7, 0.16);
   }
-  arp(t0 + 0.02, ch.arp, BEAT / 2, 8, cycle === 0 ? 0.056 : 0.048);
+  if (MEMORIAL) arp(t0 + 0.02, ch.arp, BEAT, 4, 0.044);
+  else arp(t0 + 0.02, ch.arp, BEAT / 2, 8, cycle === 0 ? 0.056 : 0.048);
   if (i >= 2 || cycle > 0)
     m.strings(
       t0,
@@ -151,12 +156,12 @@ for (let i = 0; i < HOLD + n; i++) {
       0.7,
       0.7,
     );
-  const up = cycle % 2 === 1 ? 12 : 0;
+  const up = !MEMORIAL && cycle % 2 === 1 ? 12 : 0;
   MELODY[i % 8].forEach(([b, note, len]) => {
     m.piano(
       t0 + b * BEAT + 0.01,
       note + up,
-      0.09,
+      MEMORIAL ? 0.072 : 0.09,
       0.12,
       Math.max(1.5, len * BEAT + 1),
     );
@@ -170,12 +175,12 @@ const F0 = fin;
 const write = F0 + FR(40);
 m.swell(write, 1.6, 0.09);
 m.paper(F0 + 0.3, 1.1, 0.3);
-m.timpani(F0 + FR(46), 29, 0.16);
+if (!MEMORIAL) m.timpani(F0 + FR(46), 29, 0.16);
 [29, 41, 53, 60, 65, 69, 72, 77].forEach((note, k) =>
   m.piano(write + k * 0.015, note, 0.075, (k - 4) * 0.08, 4.5),
 );
 [77, 81, 84, 89, 93, 96].forEach((note, k) =>
-  m.chime(write + 0.05 + k * 0.06, note, 0.05, (k - 2.5) * 0.15),
+  m.chime(write + 0.05 + k * 0.06, note, 0.05 * CHIME, (k - 2.5) * 0.15),
 );
 m.strings(write, [41, 53, 60, 65, 69, 77], NEWYEAR ? 1.6 : 3.2, 0.12, 0.1, 1.8);
 if (NEWYEAR) newYearFinale();
@@ -183,7 +188,7 @@ else if (BIRTHDAY) birthdayFinale();
 else loveFinale();
 m.write(out);
 console.log(
-  `${n} fotoğraf, ${total.toFixed(1)} sn${NEWYEAR ? ", yılbaşı" : BIRTHDAY ? ", doğum günü" : ""}`,
+  `${n} fotoğraf, ${total.toFixed(1)} sn${NEWYEAR ? ", yılbaşı" : BIRTHDAY ? ", doğum günü" : MEMORIAL ? ", anma" : ""}`,
 );
 
 function newYearFinale() {
@@ -341,5 +346,5 @@ function loveFinale() {
   [41, 53, 60, 65, 69, 72, 77].forEach((note, k) =>
     m.piano(end + k * 0.09, note, 0.06, (k - 3) * 0.12, 4),
   );
-  m.chime(end + 0.8, 89, 0.03, 0.2);
+  m.chime(end + 0.8, 89, 0.03 * CHIME, 0.2);
 }

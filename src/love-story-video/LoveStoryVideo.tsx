@@ -786,6 +786,7 @@ export type StageSpec = {
   cover: (write: number) => React.ReactNode;
   finale: (write: number) => React.ReactNode;
   fireworks: boolean;
+  quiet?: boolean; // anma videosu: düşen altın kırıntıları yok, yalnızca yapraklar
 };
 export const StoryStage: React.FC<{ s: StageSpec }> = ({ s: p }) => {
   const f = useCurrentFrame();
@@ -983,8 +984,8 @@ export const StoryStage: React.FC<{ s: StageSpec }> = ({ s: p }) => {
       )}
 
       <Light dark={t.dark} />
-      <Drift start={T.write[0] - 6} petal={p.petal} />
-      <Drift start={fin + 34} petal={p.petal} />
+      <Drift start={T.write[0] - 6} petal={p.petal} onlyPetals={p.quiet} />
+      <Drift start={fin + 34} petal={p.petal} onlyPetals={p.quiet} />
     </AbsoluteFill>
   );
 };

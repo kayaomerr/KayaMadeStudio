@@ -73,3 +73,10 @@ products/valentine-proposal-video/delivered
 products/groomsman-proposal-video/orders/*
 !products/groomsman-proposal-video/orders/example
 products/groomsman-proposal-video/delivered
+# Anma videosu: alıcı siparişleri ve teslimler git'e girmez.
+products/memorial-video/orders/*
+!products/memorial-video/orders/example
+public/memorial-video/orders
+products/memorial-video/delivered
+# Müzik npm run memorial:music ile yeniden üretilir.
+public/memorial-video/*.wav

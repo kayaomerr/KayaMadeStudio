@@ -38,6 +38,8 @@
     "valentine:order": "node scripts/wedding-invitation-video/order.mjs",
     "groomsman:order": "node scripts/wedding-invitation-video/order.mjs",
     "groomsman:samples": "for s in lake desert field coast; do remotion still LoveSamplePhoto public/groomsman-proposal-video/samples/$s.jpg --props=\"{\\\"scene\\\":\\\"$s\\\",\\\"buddies\\\":true}\" --image-format=jpeg --jpeg-quality=88; done",
+    "memorial:order": "node scripts/memorial-video/order.mjs",
+    "memorial:music": "node scripts/love-story-video/music.mjs 8 public/memorial-video/memorial-8.wav --hold=2 --memorial",
     "birthday:order": "node scripts/milestone-birthday-video/order.mjs",
     "birthday:music": "node scripts/love-story-video/music.mjs 8 public/milestone-birthday-video/birthday-8.wav --hold=1 --birthday",
     "love:samples": "for s in beach city lake paris dinner snow field rain balloons desert coast sparklers; do remotion still LoveSamplePhoto public/love-story-video/samples/$s.jpg --props=\"{\\\"scene\\\":\\\"$s\\\"}\" --image-format=jpeg --jpeg-quality=88; done",

@@ -1,0 +1,17 @@
+{
+  "orderId": "example",
+  "name": "Robert Anderson",
+  "dates": "1941 — 2026",
+  "tribute": "Loving husband, father & grandfather",
+  "message": "Thank you for every story, every laugh and every lesson. We miss you.",
+  "signature": "Your family",
+  "theme": "dove",
+  "photos": [
+    { "file": "beach.jpg", "caption": "1941 · Where it all began" },
+    { "file": "field.jpg", "caption": "Summers in Ohio" },
+    { "file": "coast.jpg", "caption": "Marrying the love of his life" },
+    { "file": "snow.jpg", "caption": "Christmas with the kids" },
+    { "file": "dinner.jpg", "caption": "Sunday dinners" },
+    { "file": "balloons.jpg", "caption": "Always up for an adventure" }
+  ]
+}
