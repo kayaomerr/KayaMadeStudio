@@ -21,6 +21,7 @@ import { BdayPartyEtsyComposition } from "./birthday-party-invitation/EtsyAssets
 import { FrameArtComposition } from "./frame-tv-art/FrameArt";
 import { FrameEtsyComposition } from "./frame-tv-art/EtsyAssets";
 import { ValentineEtsyComposition } from "./valentine-proposal-video/EtsyAssets";
+import { ValentineInstantComposition } from "./valentine-proposal-video/InstantAssets";
 import { GroomsmanEtsyComposition } from "./groomsman-proposal-video/EtsyAssets";
 
 export const RemotionRoot: React.FC = () => {
@@ -49,6 +50,7 @@ export const RemotionRoot: React.FC = () => {
       <FrameArtComposition />
       <FrameEtsyComposition />
       <ValentineEtsyComposition />
+      <ValentineInstantComposition />
       <GroomsmanEtsyComposition />
     </>
   );

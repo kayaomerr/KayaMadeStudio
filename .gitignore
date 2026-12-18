@@ -92,3 +92,5 @@ products/birthday-party-invitation/delivered
 public/birthday-party-invitation/*.wav
 # Frame TV sanatı: alıcıya giden 4K dosyalar npm run frame:export ile yeniden üretilir.
 products/frame-tv-art/files
+# Anında indirme Valentine videoları: npm run valentine:instant ile yeniden üretilir.
+products/valentine-proposal-video/instant/downloads

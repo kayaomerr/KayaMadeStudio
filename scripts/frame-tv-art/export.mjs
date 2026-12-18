@@ -1,6 +1,6 @@
 // Frame TV sanatı: teslim dosyalarını (4K JPG) ve Etsy ilan görsellerini üretir.
 // Kullanım: npm run frame:export -- [set...] [--browser-executable=...]
-//   set: winter | boho | love (boşsa hepsi)
+//   set: winter | boho | love | spring | coastal | moody (boşsa hepsi)
 // Çıktı:
 //   products/frame-tv-art/files/<set>/<NN>-<ad>.jpg   alıcıya giden 3840x2160 dosyalar
 //   products/frame-tv-art/listing/media/<set>/...     Etsy görselleri (2000x1500)
@@ -25,6 +25,24 @@ const SETS = {
     ["love-hills", "heart-sunset"],
     ["love-blooms", "heart-blooms"],
     ["love-scatter", "little-hearts"],
+  ],
+  spring: [
+    ["spring-tulips", "tulip-field"],
+    ["spring-meadow", "wildflower-meadow"],
+    ["spring-vase", "spring-bouquet"],
+    ["spring-blossom", "cherry-blossom"],
+  ],
+  coastal: [
+    ["coastal-sunrise", "calm-sea"],
+    ["coastal-dunes", "sand-dunes"],
+    ["coastal-sail", "little-sailboat"],
+    ["coastal-waves", "ocean-waves"],
+  ],
+  moody: [
+    ["moody-moon", "moonlit-lake"],
+    ["moody-peaks", "night-mountains"],
+    ["moody-leaves", "dark-botanical"],
+    ["moody-forest", "dark-forest"],
   ],
 };
 const args = process.argv.slice(2);

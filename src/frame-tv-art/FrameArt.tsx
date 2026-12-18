@@ -129,7 +129,7 @@ const Defs: React.FC<{ seed: number }> = ({ seed }) => (
     <filter id="soft">
       <feGaussianBlur stdDeviation={40} />
     </filter>
-    <filter id="haze">
+    <filter id="haze" x="-100%" y="-100%" width="300%" height="300%">
       <feGaussianBlur stdDeviation={110} />
     </filter>
     {/* Yağlı boya lekelenmesi: büyük, yumuşak ton farkları. */}
@@ -259,7 +259,7 @@ const Fog: React.FC<{ y: number; h: number; color: string; opacity: number }> = 
 const WinterDawn = () => (
   <>
     <Sky
-      id="sky"
+      id="sky1"
       stops={[
         [0, "#A9B4C2"],
         [0.38, "#D9CFCB"],
@@ -301,7 +301,7 @@ const WinterDawn = () => (
 const WinterForest = () => (
   <>
     <Sky
-      id="sky"
+      id="sky2"
       stops={[
         [0, "#C3CACF"],
         [0.5, "#DDE1E2"],
@@ -334,7 +334,7 @@ const WinterForest = () => (
 const WinterLake = () => (
   <>
     <Sky
-      id="sky"
+      id="sky3"
       stops={[
         [0, "#8E9DB0"],
         [0.32, "#C7C3C6"],
@@ -472,7 +472,7 @@ const Birch: React.FC<{ x: number; w: number; seed: number; tone: number }> = ({
 const WinterBirch = () => (
   <>
     <Sky
-      id="sky"
+      id="sky4"
       stops={[
         [0, "#D5D9DC"],
         [0.6, "#E7E6E1"],
@@ -647,7 +647,7 @@ const LoveArches = () => (
 
 const LoveHills = () => (
   <>
-    <Sky id="sky" stops={[[0, "#E9C6C3"], [0.6, "#F4DCD3"], [1, "#F7E4DA"]]} />
+    <Sky id="sky5" stops={[[0, "#E9C6C3"], [0.6, "#F4DCD3"], [1, "#F7E4DA"]]} />
     <path d={heart(1920, 930, 300)} fill="#D9727C" filter="url(#brushFine)" />
     <path d={ridge(1320, 200, 1.9, 0.25)} fill="#E9B7B1" filter="url(#brushFine)" />
     <path d={ridge(1540, 180, 4.6, 0.25)} fill="#D48D8C" filter="url(#brushFine)" />
@@ -714,6 +714,484 @@ const LoveScatter = () => {
   );
 };
 
+// ---------- İlkbahar çiçekleri seti (pastel, Şubat–Mayıs) ----------
+/** Lale başı: cx,cy çanağın ortası, s boy. */
+const tulip = (cx: number, cy: number, s: number) =>
+  `M${cx - s},${cy - s * 0.55} L${cx - s * 0.6},${cy - s * 1.2} L${cx - s * 0.22},${cy - s * 0.72} L${cx},${cy - s * 1.32} L${cx + s * 0.22},${cy - s * 0.72} L${cx + s * 0.6},${cy - s * 1.2} L${cx + s},${cy - s * 0.55} Q${cx + s * 0.98},${cy + s * 0.35} ${cx},${cy + s * 0.4} Q${cx - s * 0.98},${cy + s * 0.35} ${cx - s},${cy - s * 0.55} Z`;
+
+/** Beş yapraklı çiçek. */
+const Flower: React.FC<{ x: number; y: number; r: number; c: string; mid: string; rot?: number }> = ({
+  x,
+  y,
+  r,
+  c,
+  mid,
+  rot = 0,
+}) => (
+  <g transform={`rotate(${rot} ${x} ${y})`}>
+    {Array.from({ length: 5 }, (_, i) => {
+      const a = (i / 5) * Math.PI * 2;
+      return (
+        <ellipse
+          key={i}
+          cx={x + Math.cos(a) * r * 0.55}
+          cy={y + Math.sin(a) * r * 0.55}
+          rx={r * 0.5}
+          ry={r * 0.42}
+          transform={`rotate(${(a * 180) / Math.PI} ${x + Math.cos(a) * r * 0.55} ${y + Math.sin(a) * r * 0.55})`}
+          fill={c}
+        />
+      );
+    })}
+    <circle cx={x} cy={y} r={r * 0.24} fill={mid} />
+  </g>
+);
+
+/** Yaprak: (x,y) sapta, a açı (derece), l boy. */
+const leaf = (x: number, y: number, a: number, l: number, w = 0.32) => {
+  const r = (a * Math.PI) / 180;
+  const ex = x + Math.cos(r) * l;
+  const ey = y + Math.sin(r) * l;
+  const nx = -Math.sin(r) * l * w;
+  const ny = Math.cos(r) * l * w;
+  const mx = (x + ex) / 2;
+  const my = (y + ey) / 2;
+  return `M${x},${y} Q${mx + nx},${my + ny} ${ex},${ey} Q${mx - nx},${my - ny} ${x},${y} Z`;
+};
+
+const SpringTulips = () => {
+  const rows = [
+    { y: 1330, n: 34, s: 26, c: ["#E9A9A6", "#F2C9B8", "#E7B8C9"] },
+    { y: 1480, n: 26, s: 40, c: ["#E28E8C", "#F4D29A", "#D99BB6"] },
+    { y: 1680, n: 18, s: 66, c: ["#D9767A", "#F1C46F", "#C98AAB"] },
+    { y: 1960, n: 11, s: 110, c: ["#CC5F68", "#EDB84F", "#B97399"] },
+  ];
+  return (
+    <>
+      <Sky id="sky6" stops={[[0, "#DCE3E6"], [0.5, "#EEEAE2"], [1, "#F4ECE2"]]} />
+      <Glow x={2700} y={560} r={150} color="#FBE9D2" core="#FDF4E8" opacity={0.9} />
+      <path d={ridge(1180, 120, 2.4, 0.4)} fill="#C9D3C8" filter="url(#brush)" />
+      <path d={ridge(1290, 70, 5.1, 0.4)} fill="#B4C2AE" filter="url(#brush)" />
+      <rect x={-20} y={1290} width={FW + 40} height={FH} fill="#A9BA9E" filter="url(#brushFine)" />
+      {rows.map((row, r) => (
+        <g key={r} filter="url(#brushFine)">
+          {Array.from({ length: row.n }, (_, i) => {
+            const x = (i + 0.5) * (FW / row.n) + (rnd(i, r + 2) - 0.5) * (FW / row.n) * 0.5;
+            const y = row.y + (rnd(i, r + 4) - 0.5) * row.s * 0.8;
+            const col = row.c[Math.floor(rnd(i, r + 6) * 3)];
+            return (
+              <g key={i}>
+                <path
+                  d={`M${x},${y + row.s * 0.3} L${x + (rnd(i, r) - 0.5) * row.s * 0.3},${y + row.s * 4}`}
+                  stroke="#7D9670"
+                  strokeWidth={Math.max(3, row.s * 0.12)}
+                />
+                <path d={leaf(x, y + row.s * 3.2, -60 - rnd(i, 9) * 40, row.s * 2.2, 0.22)} fill="#8AA47C" />
+                <path d={tulip(x, y, row.s)} fill={col} />
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </>
+  );
+};
+
+const SpringMeadow = () => {
+  const cols = ["#F4F0E8", "#F2C9B8", "#E7B8C9", "#F4D29A", "#C9B8DC"];
+  return (
+    <>
+      <Sky id="sky7" stops={[[0, "#D6E0E4"], [0.55, "#EFEBE3"], [1, "#F3EDE4"]]} />
+      <Glow x={1100} y={700} r={170} color="#FBEAD4" core="#FDF5EA" />
+      <path d={ridge(1150, 160, 1.3, 0.35)} fill="#CBD5C6" filter="url(#brush)" />
+      <Fog y={1050} h={260} color="#F3EFE8" opacity={0.5} />
+      <path d={ridge(1350, 120, 4.4, 0.35)} fill="#AEBFA5" filter="url(#brush)" />
+      <path d={ridge(1560, 90, 2.2, 0.3)} fill="#97AD8C" filter="url(#brush)" />
+      <path d={ridge(1780, 70, 6.6, 0.3)} fill="#86A07B" filter="url(#brush)" />
+      <g filter="url(#brushFine)">
+        {Array.from({ length: 170 }, (_, i) => {
+          const d = rnd(i, 41);
+          const y = 1420 + d * 760;
+          const x = rnd(i, 42) * FW;
+          const r = 10 + d * d * 70;
+          return (
+            <Flower
+              key={i}
+              x={x}
+              y={y}
+              r={r}
+              c={cols[i % cols.length]}
+              mid="#E7B54E"
+              rot={rnd(i, 43) * 72}
+            />
+          );
+        })}
+      </g>
+    </>
+  );
+};
+
+const SpringVase = () => {
+  const heads: [number, number, number, string][] = [
+    [1700, 760, 120, "#F2C9B8"],
+    [1930, 600, 140, "#E7B8C9"],
+    [2160, 780, 110, "#F4D29A"],
+    [1820, 960, 95, "#F4F0E8"],
+    [2050, 930, 100, "#C9B8DC"],
+    [1560, 980, 80, "#E9A9A6"],
+    [2300, 990, 82, "#F2C9B8"],
+  ];
+  return (
+    <>
+      <rect width={FW} height={FH} fill="#F1EBE2" />
+      <rect x={2500} y={420} width={760} height={980} rx={380} fill="#E6DCCF" filter="url(#brushFine)" />
+      <rect x={0} y={1700} width={FW} height={600} fill="#E2D6C7" filter="url(#brushFine)" />
+      <g filter="url(#brushFine)" transform="translate(1920 1700) scale(1.25) translate(-1920 -1640)">
+        {heads.map(([x, y, s], i) => (
+          <g key={`s${i}`}>
+            <path
+              d={`M1920,1330 Q${(1920 + x) / 2},${(1330 + y) / 2 + 140} ${x},${y + s * 0.4}`}
+              stroke="#7F9473"
+              strokeWidth={11}
+              fill="none"
+            />
+            <path d={leaf((1920 + x) / 2, (1330 + y) / 2 + 120, x < 1920 ? 200 : -20, 150)} fill="#93A986" />
+          </g>
+        ))}
+        {heads.map(([x, y, s, c], i) => (
+          <Flower key={`h${i}`} x={x} y={y} r={s} c={c} mid="#D9A441" rot={i * 17} />
+        ))}
+        <path d="M1760,1300 Q1920,1270 2080,1300 Q2150,1500 2060,1645 Q1920,1690 1780,1645 Q1690,1500 1760,1300 Z" fill="#9FB1BC" />
+        <path d="M1760,1300 Q1920,1270 2080,1300" stroke="#82959F" strokeWidth={10} fill="none" />
+      </g>
+    </>
+  );
+};
+
+const SpringBlossom = () => {
+  const branch =
+    "M-40,380 C500,460 900,700 1300,760 C1700,820 2050,980 2500,1080 C2850,1160 3150,1300 3450,1500";
+  const twigs = [
+    "M700,560 C820,420 900,330 1050,260",
+    "M1250,760 C1350,900 1400,1050 1380,1200",
+    "M1900,900 C2000,760 2150,680 2300,640",
+    "M2600,1100 C2650,1250 2620,1400 2550,1520",
+  ];
+  const pts: [number, number][] = [
+    [300, 430], [520, 480], [760, 520], [900, 360], [1030, 280], [1180, 740], [1330, 920],
+    [1390, 1120], [1550, 790], [1760, 860], [2000, 800], [2200, 660], [2320, 980], [2500, 1080],
+    [2640, 1300], [2580, 1480], [2800, 1180], [3050, 1290], [3300, 1420],
+  ];
+  return (
+    <>
+      <Sky id="sky8" stops={[[0, "#E8EEF0"], [0.6, "#F3EEE8"], [1, "#F6EFE8"]]} />
+      <Glow x={2900} y={520} r={140} color="#FBE7DA" core="#FDF3EC" opacity={0.8} />
+      <g filter="url(#brushFine)">
+        <path d={branch} stroke="#5E4A43" strokeWidth={34} fill="none" strokeLinecap="round" />
+        {twigs.map((d, i) => (
+          <path key={i} d={d} stroke="#6E5A52" strokeWidth={14} fill="none" strokeLinecap="round" />
+        ))}
+        {pts.flatMap(([x, y], i) =>
+          Array.from({ length: 4 }, (_, k) => (
+            <Flower
+              key={`${i}-${k}`}
+              x={x + (rnd(i * 4 + k, 51) - 0.5) * 160}
+              y={y + (rnd(i * 4 + k, 52) - 0.5) * 130}
+              r={44 + rnd(i * 4 + k, 53) * 34}
+              c={["#F4C9CF", "#F8DDE0", "#EBAFB8"][(i + k) % 3]}
+              mid="#C9576A"
+              rot={rnd(i * 4 + k, 54) * 72}
+            />
+          )),
+        )}
+        {Array.from({ length: 24 }, (_, i) => (
+          <ellipse
+            key={`p${i}`}
+            cx={400 + rnd(i, 61) * 3200}
+            cy={1250 + rnd(i, 62) * 800}
+            rx={18}
+            ry={11}
+            transform={`rotate(${rnd(i, 63) * 180} ${400 + rnd(i, 61) * 3200} ${1250 + rnd(i, 62) * 800})`}
+            fill="#F1BFC6"
+            opacity={0.8}
+          />
+        ))}
+      </g>
+    </>
+  );
+};
+
+// ---------- Sahil seti (sakin, yıl boyu) ----------
+const SeaLines: React.FC<{ y0: number; y1: number; n: number; color: string; seed: number }> = ({
+  y0,
+  y1,
+  n,
+  color,
+  seed,
+}) => (
+  <g filter="url(#brushFine)">
+    {Array.from({ length: n }, (_, i) => {
+      const t = i / n;
+      return (
+        <rect
+          key={i}
+          x={rnd(i, seed) * FW - 300}
+          y={y0 + t * t * (y1 - y0)}
+          width={300 + rnd(i, seed + 1) * 1100 * (0.4 + t)}
+          height={3 + t * 10}
+          rx={4}
+          fill={color}
+          opacity={0.25 + rnd(i, seed + 2) * 0.35}
+        />
+      );
+    })}
+  </g>
+);
+
+const CoastalSunrise = () => (
+  <>
+    <Sky id="sky9" stops={[[0, "#B9CAD6"], [0.38, "#E3DCD3"], [0.52, "#F2DCC6"]]} />
+    <Glow x={2300} y={1000} r={120} color="#F6D3B2" core="#FBE8D4" />
+    <path d={ridge(1060, 120, 0.6, 0.6, FW * 0.45)} fill="#AEB9C1" filter="url(#brush)" />
+    <rect x={-20} y={1080} width={FW + 40} height={FH} fill="#9FB4C2" />
+    <rect x={-20} y={1080} width={FW + 40} height={500} fill="#BFCBD2" opacity={0.6} filter="url(#haze)" />
+    <ellipse cx={2300} cy={1300} rx={230} ry={300} fill="#F4D7BC" opacity={0.35} filter="url(#haze)" />
+    {Array.from({ length: 20 }, (_, i) => {
+      const w = (200 - i * 6) * (0.6 + rnd(i, 71) * 0.8);
+      return (
+        <rect
+          key={i}
+          x={2300 - w / 2 + (rnd(i, 72) - 0.5) * 70}
+          y={1100 + i * 32}
+          width={w}
+          height={7 + rnd(i, 73) * 6}
+          rx={4}
+          fill="#FBE6CF"
+          opacity={0.8 - i * 0.03}
+          filter="url(#brushFine)"
+        />
+      );
+    })}
+    <SeaLines y0={1100} y1={1900} n={46} color="#E8EEF1" seed={74} />
+    <path d={ridge(1950, 70, 3.3, 0.3)} fill="#E4D6C2" filter="url(#brush)" />
+    <path d={ridge(2060, 40, 6.1, 0.3)} fill="#D8C7B0" filter="url(#brush)" />
+  </>
+);
+
+const CoastalDunes = () => (
+  <>
+    <Sky id="sky10" stops={[[0, "#C6D4DD"], [0.5, "#E8E5DE"], [1, "#F1EADF"]]} />
+    <rect x={-20} y={1000} width={FW + 40} height={170} fill="#9DB3C0" filter="url(#brushFine)" />
+    <SeaLines y0={1010} y1={1150} n={18} color="#EEF2F4" seed={81} />
+    <path d={ridge(1220, 160, 2.1, 0.25)} fill="#E7D9C3" filter="url(#brush)" />
+    <path d={ridge(1460, 190, 4.7, 0.25)} fill="#DCC8AC" filter="url(#brush)" />
+    <path d={ridge(1760, 170, 1.0, 0.25)} fill="#CFB797" filter="url(#brush)" />
+    <path d={ridge(2020, 90, 3.6, 0.25)} fill="#C2A884" filter="url(#brush)" />
+    {[
+      [500, 1520, 70],
+      [2900, 1300, 50],
+      [3300, 1820, 90],
+      [1200, 1900, 80],
+    ].map(([cx, base, n], k) => (
+      <g key={k} filter="url(#brushTiny)">
+        {Array.from({ length: n }, (_, i) => {
+          const x = cx + (rnd(i + k * 100, 91) - 0.5) * 520;
+          const y = ridgeY(x, base, 30, 2, 0.3) + 10;
+          const h = 70 + rnd(i + k * 100, 92) * 200;
+          const lean = (rnd(i + k * 100, 93) - 0.35) * 120;
+          return (
+            <path
+              key={i}
+              d={`M${x},${y} Q${x + lean * 0.3},${y - h * 0.6} ${x + lean},${y - h}`}
+              stroke={["#9C8F6A", "#B3A27A", "#857A58"][i % 3]}
+              strokeWidth={3 + rnd(i + k * 100, 94) * 3}
+              fill="none"
+            />
+          );
+        })}
+      </g>
+    ))}
+  </>
+);
+
+const CoastalSail = () => (
+  <>
+    <Sky id="sky11" stops={[[0, "#D4DFE5"], [0.6, "#EEEBE4"], [1, "#F3EEE6"]]} />
+    <Glow x={1250} y={760} r={130} color="#F8E6D2" core="#FBF1E6" />
+    <rect x={-20} y={1240} width={FW + 40} height={FH} fill="#A8BCC8" />
+    <rect x={-20} y={1240} width={FW + 40} height={260} fill="#C6D3DA" opacity={0.7} filter="url(#haze)" />
+    <SeaLines y0={1260} y1={2100} n={52} color="#EAF0F3" seed={101} />
+    <g filter="url(#brushFine)">
+      <path d="M2280,1190 L2280,700 L2560,1150 Z" fill="#F6F2EA" />
+      <path d="M2250,1190 L2250,780 L2050,1150 Z" fill="#EFE7DA" />
+      <rect x={2262} y={690} width={10} height={520} fill="#5E6A72" />
+      <path d="M1990,1200 L2600,1200 L2520,1270 L2070,1270 Z" fill="#5E6A72" />
+    </g>
+    <g opacity={0.35} filter="url(#soft)">
+      <path d="M2280,1300 L2280,1700 L2520,1340 Z" fill="#F6F2EA" />
+      <path d="M2070,1280 L2520,1280 L2480,1320 L2110,1320 Z" fill="#5E6A72" />
+    </g>
+  </>
+);
+
+const CoastalWaves = () => {
+  const rowsC = ["#DCE4E8", "#B7C8D2", "#8FA9B8", "#E8DCC9", "#6F8DA0", "#D3C2A8", "#506F84"];
+  const r = 260;
+  return (
+    <>
+      <rect width={FW} height={FH} fill="#F1ECE4" />
+      <g filter="url(#brushFine)">
+        {rowsC.map((c, k) => {
+          const y = 520 + k * 240;
+          const off = k % 2 ? r : 0;
+          return (
+            <g key={k}>
+              {Array.from({ length: 9 }, (_, i) => {
+                const cx = -r + off + i * r * 2;
+                return (
+                  <path
+                    key={i}
+                    d={`M${cx - r},${y} A${r},${r} 0 0 1 ${cx + r},${y} L${cx + r},${y + 260} L${cx - r},${y + 260} Z`}
+                    fill={c}
+                  />
+                );
+              })}
+            </g>
+          );
+        })}
+      </g>
+      <rect x={-20} y={2160 - 120} width={FW + 40} height={140} fill="#506F84" filter="url(#brushFine)" />
+    </>
+  );
+};
+
+// ---------- Moody (koyu) set: siyah TV çerçevesiyle bütünleşir ----------
+const Stars: React.FC<{ n: number; seed: number; maxY: number }> = ({ n, seed, maxY }) => (
+  <g>
+    {Array.from({ length: n }, (_, i) => (
+      <circle
+        key={i}
+        cx={rnd(i, seed) * FW}
+        cy={rnd(i, seed + 1) * maxY}
+        r={1.5 + rnd(i, seed + 2) * 3}
+        fill="#F1E6CF"
+        opacity={0.3 + rnd(i, seed + 3) * 0.6}
+      />
+    ))}
+  </g>
+);
+
+const MoodyMoon = () => (
+  <>
+    <Sky id="sky12" stops={[[0, "#141C27"], [0.5, "#233042"], [0.62, "#34405A"]]} />
+    <Stars n={160} seed={111} maxY={900} />
+    <Glow x={2500} y={520} r={110} color="#D9CFB4" core="#EFE6CD" />
+    <path d={ridge(1100, 220, 2.6, 1.2)} fill="#2C3748" filter="url(#brush)" />
+    <path d={ridge(1180, 130, 5.3, 1)} fill="#1F2835" filter="url(#brush)" />
+    {Array.from({ length: 60 }, (_, i) => {
+      const x = i * 66 + rnd(i, 115) * 40;
+      const y = ridgeY(x, 1180, 130, 5.3, 1) + 60;
+      return <path key={i} d={pine(x, y, 100 + rnd(i, 116) * 110, i + 200)} fill="#18202B" filter="url(#brushTiny)" />;
+    })}
+    <rect x={-20} y={1200} width={FW + 40} height={FH} fill="#1C2532" />
+    <g transform="translate(0 2400) scale(1 -1)" opacity={0.45} filter="url(#soft)">
+      <path d={ridge(1100, 220, 2.6, 1.2)} fill="#2C3748" />
+    </g>
+    {Array.from({ length: 24 }, (_, i) => {
+      const w = (170 - i * 5) * (0.6 + rnd(i, 117) * 0.8);
+      return (
+        <rect
+          key={i}
+          x={2500 - w / 2 + (rnd(i, 118) - 0.5) * 60}
+          y={1230 + i * 34}
+          width={w}
+          height={6 + rnd(i, 119) * 6}
+          rx={3}
+          fill="#E9DFC4"
+          opacity={0.7 - i * 0.026}
+          filter="url(#brushFine)"
+        />
+      );
+    })}
+    <path d={ridge(1960, 80, 1.9, 0.6)} fill="#121821" filter="url(#brush)" />
+  </>
+);
+
+const MoodyPeaks = () => (
+  <>
+    <Sky id="sky13" stops={[[0, "#1B2420"], [0.55, "#33413A"], [0.8, "#4E5B4F"]]} />
+    <Stars n={90} seed={121} maxY={700} />
+    {[
+      [880, 300, 1.4, "#56645A", 1.3],
+      [1100, 260, 3.2, "#45524A", 1.2],
+      [1330, 220, 5.8, "#36423B", 1.1],
+      [1580, 180, 2.0, "#29332D", 1],
+      [1860, 140, 4.4, "#1C2420", 0.8],
+    ].map(([b, a, s, c, ro], i) => (
+      <g key={i}>
+        <path d={ridge(b as number, a as number, s as number, ro as number)} fill={c as string} filter="url(#brush)" />
+        {i < 4 && <Fog y={(b as number) - 60} h={260} color="#7D877C" opacity={0.28} />}
+      </g>
+    ))}
+  </>
+);
+
+const MoodyLeaves = () => {
+  const L: [number, number, number, number, string][] = [
+    [600, 2200, -70, 1500, "#3E5446"],
+    [1200, 2250, -95, 1700, "#55705C"],
+    [1900, 2200, -60, 1400, "#6B7F5F"],
+    [2500, 2250, -110, 1650, "#465E4D"],
+    [3200, 2200, -80, 1450, "#7E7A55"],
+    [900, 2250, -40, 1100, "#2F4236"],
+    [2900, 2250, -140, 1200, "#344A3C"],
+  ];
+  return (
+    <>
+      <rect width={FW} height={FH} fill="#1E2A24" />
+      <g filter="url(#brushFine)">
+        {L.map(([x, y, a, l, c], i) => {
+          const r = (a * Math.PI) / 180;
+          const ex = x + Math.cos(r) * l;
+          const ey = y + Math.sin(r) * l;
+          return (
+            <g key={i}>
+              <path d={leaf(x, y, a, l, 0.2)} fill={c} />
+              <path d={`M${x},${y} L${ex},${ey}`} stroke="#1E2A24" strokeWidth={8} opacity={0.5} />
+            </g>
+          );
+        })}
+      </g>
+      <circle cx={3050} cy={520} r={150} fill="#C2A15E" filter="url(#brushFine)" opacity={0.9} />
+    </>
+  );
+};
+
+const MoodyForest = () => (
+  <>
+    <Sky id="sky14" stops={[[0, "#2A332F"], [0.5, "#4A554E"], [1, "#5E685F"]]} />
+    <Glow x={2400} y={760} r={80} color="#B8B39A" core="#D8D2B6" opacity={0.7} />
+    {[
+      { base: 1150, n: 40, min: 260, max: 400, c: "#46524A", fog: 0.45 },
+      { base: 1360, n: 28, min: 380, max: 600, c: "#36413A", fog: 0.4 },
+      { base: 1600, n: 16, min: 560, max: 860, c: "#26302A", fog: 0.35 },
+      { base: 1880, n: 9, min: 950, max: 1350, c: "#161D19", fog: 0 },
+    ].map((row, r) => (
+      <g key={r}>
+        <g filter="url(#brushTiny)">
+          {Array.from({ length: row.n }, (_, i) => {
+            const x = (i + 0.1 + rnd(i, r + 31) * 0.8) * (FW / row.n) - 40;
+            const h = row.min + rnd(i, r + 39) * (row.max - row.min);
+            return <path key={i} d={pine(x, row.base + rnd(i, r + 30) * 40, h, i * 11 + r + 300)} fill={row.c} />;
+          })}
+        </g>
+        {row.fog > 0 && <Fog y={row.base - 120} h={300} color="#7C867D" opacity={row.fog} />}
+      </g>
+    ))}
+    <path d={ridge(1900, 50, 2.7, 0.5)} fill="#1A211D" filter="url(#brush)" />
+  </>
+);
+
 // ---------- Tablolar ----------
 export const ARTWORKS = {
   "winter-dawn": { set: "winter", title: "Winter Dawn", Art: WinterDawn, seed: 3 },
@@ -728,6 +1206,18 @@ export const ARTWORKS = {
   "love-hills": { set: "love", title: "Heart Sunset", Art: LoveHills, seed: 43 },
   "love-blooms": { set: "love", title: "Heart Blooms", Art: LoveBlooms, seed: 47 },
   "love-scatter": { set: "love", title: "Little Hearts", Art: LoveScatter, seed: 53 },
+  "spring-tulips": { set: "spring", title: "Tulip Field", Art: SpringTulips, seed: 59 },
+  "spring-meadow": { set: "spring", title: "Wildflower Meadow", Art: SpringMeadow, seed: 61 },
+  "spring-vase": { set: "spring", title: "Spring Bouquet", Art: SpringVase, seed: 67 },
+  "spring-blossom": { set: "spring", title: "Cherry Blossom", Art: SpringBlossom, seed: 71 },
+  "coastal-sunrise": { set: "coastal", title: "Calm Sea", Art: CoastalSunrise, seed: 73 },
+  "coastal-dunes": { set: "coastal", title: "Sand Dunes", Art: CoastalDunes, seed: 79 },
+  "coastal-sail": { set: "coastal", title: "Little Sailboat", Art: CoastalSail, seed: 83 },
+  "coastal-waves": { set: "coastal", title: "Ocean Waves", Art: CoastalWaves, seed: 89 },
+  "moody-moon": { set: "moody", title: "Moonlit Lake", Art: MoodyMoon, seed: 97 },
+  "moody-peaks": { set: "moody", title: "Night Mountains", Art: MoodyPeaks, seed: 101 },
+  "moody-leaves": { set: "moody", title: "Dark Botanical", Art: MoodyLeaves, seed: 103 },
+  "moody-forest": { set: "moody", title: "Dark Forest", Art: MoodyForest, seed: 107 },
 } as const;
 export type ArtId = keyof typeof ARTWORKS;
 

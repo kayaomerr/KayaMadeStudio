@@ -1,4 +1,4 @@
-# Frame TV Art: 3 ilan, her biri $6.99
+# Frame TV Art: 6 ilan, her biri $6.99
 
 Anında indirme (Digital, "instant download", made to order DEĞİL). Kategori: Art & Collectibles › Digital Prints.
 "How is this digital content created?": Created by me (kodla çizildi, yapay zekâ yok).
@@ -10,6 +10,11 @@ Durum: 16 Aralık 2026'da yayınlandı (449.78 TL görünüyor).
 - Winter: https://www.etsy.com/listing/4641880965
 - Neutral Boho: https://www.etsy.com/listing/4641882635
 - Valentine: https://www.etsy.com/listing/4641872760
+
+18 Aralık 2026'da yayınlandı:
+- Spring Floral: https://www.etsy.com/listing/4643350348
+- Coastal: https://www.etsy.com/listing/4643351900
+- Moody: https://www.etsy.com/listing/4643353180
 
 ---
 
@@ -136,3 +141,129 @@ Happy Valentine's Day! KayaMade Studio
 | 2set | Four Valentine Frame TV artworks: Rainbow of Love, Heart Sunset, Heart Blooms and Little Hearts |
 | 3room | Frame TV above a wooden console showing pink heart blooms in a pot |
 | 4howto | Three steps: download, upload to your TV with SmartThings or USB, enjoy in full screen |
+
+## 4) Spring Floral
+
+**Title**
+Spring Frame TV Art Set of 4, Floral Samsung Frame TV Art, Tulip Field, Cherry Blossom, Pastel Spring Decor, 4K Digital Download
+
+**Tags (13)**
+frame tv art, samsung frame art, spring frame tv, frame tv art set, spring tv art, digital download, floral tv art, tulip art, cherry blossom art, pastel wall art, 4k tv art, art for the frame, easter tv art
+
+**Description**
+
+Welcome spring on your Samsung Frame TV. This set of 4 soft pastel florals with a gentle painted texture brings fresh color to your living room: a tulip field, a wildflower meadow, a spring bouquet and a cherry blossom branch.
+
+WHAT YOU'LL RECEIVE
+• 4 high resolution JPG files, 3840×2160 pixels (4K, 16:9)
+• Instant download, nothing will be shipped
+• Tulip Field · Wildflower Meadow · Spring Bouquet · Cherry Blossom
+
+HOW TO USE
+1. After purchase, download the files from your Etsy account (Purchases and reviews).
+2. Open the SmartThings app on your phone, go to Art Mode and upload. Or copy the files to a USB stick and plug it into your TV.
+3. Set the mat to "none" for a full screen picture.
+
+Works on Samsung The Frame and any TV, monitor or digital frame with a 16:9 screen. You can also print them at 16:9 sizes for personal use.
+
+PLEASE NOTE
+• This is a digital product. No physical item will be shipped.
+• Colors may look slightly different on every screen.
+• For personal use only. Not for resale or commercial use.
+• The artwork is original and created by me, without AI.
+
+Thank you for visiting! KayaMade Studio
+
+**Alt text**
+| Görsel | Alt text |
+|---|---|
+| 1cover | Samsung Frame TV in a living room showing a pastel tulip field painting |
+| 2set | Four spring Frame TV artworks: Tulip Field, Wildflower Meadow, Spring Bouquet and Cherry Blossom |
+| 3room | Frame TV on a sage wall showing a pastel spring bouquet in a blue vase |
+| 4howto | Three steps: download, upload to your TV with SmartThings or USB, enjoy in full screen |
+
+---
+
+## 5) Coastal
+
+**Title**
+Coastal Frame TV Art Set of 4, Beach Samsung Frame TV Art, Calm Sea, Sailboat, Neutral Coastal Decor, 4K Digital Download
+
+**Tags (13)**
+frame tv art, samsung frame art, coastal frame tv, frame tv art set, beach tv art, digital download, ocean art, sailboat art, coastal decor, neutral tv art, 4k tv art, art for the frame, summer tv art
+
+**Description**
+
+Bring the calm of the sea to your Samsung Frame TV. This set of 4 coastal artworks in soft blue and sand tones has a gentle painted texture: a calm sea at sunrise, sand dunes, a little sailboat and abstract ocean waves.
+
+WHAT YOU'LL RECEIVE
+• 4 high resolution JPG files, 3840×2160 pixels (4K, 16:9)
+• Instant download, nothing will be shipped
+• Calm Sea · Sand Dunes · Little Sailboat · Ocean Waves
+
+HOW TO USE
+1. After purchase, download the files from your Etsy account (Purchases and reviews).
+2. Open the SmartThings app on your phone, go to Art Mode and upload. Or copy the files to a USB stick and plug it into your TV.
+3. Set the mat to "none" for a full screen picture.
+
+Works on Samsung The Frame and any TV, monitor or digital frame with a 16:9 screen. You can also print them at 16:9 sizes for personal use.
+
+PLEASE NOTE
+• This is a digital product. No physical item will be shipped.
+• Colors may look slightly different on every screen.
+• For personal use only. Not for resale or commercial use.
+• The artwork is original and created by me, without AI.
+
+Thank you for visiting! KayaMade Studio
+
+**Alt text**
+| Görsel | Alt text |
+|---|---|
+| 1cover | Samsung Frame TV in a living room showing a calm sea at sunrise |
+| 2set | Four coastal Frame TV artworks: Calm Sea, Sand Dunes, Little Sailboat and Ocean Waves |
+| 3room | Frame TV on a light blue wall showing a little sailboat on a calm sea |
+| 4howto | Three steps: download, upload to your TV with SmartThings or USB, enjoy in full screen |
+
+---
+
+## 6) Moody
+
+**Title**
+Moody Frame TV Art Set of 4, Dark Samsung Frame TV Art, Moonlit Lake, Dark Forest, Night Mountains, 4K Digital Download
+
+**Tags (13)**
+frame tv art, samsung frame art, moody frame tv, frame tv art set, dark tv art, digital download, moody wall art, night landscape, dark forest art, dark botanical, 4k tv art, art for the frame, moonlight art
+
+**Description**
+
+Dark, moody art that blends beautifully with the black frame of your Samsung Frame TV. This set of 4 night scenes in deep navy, forest green and soft gold has a painted texture: a moonlit lake, misty night mountains, a dark botanical and a dark pine forest.
+
+WHAT YOU'LL RECEIVE
+• 4 high resolution JPG files, 3840×2160 pixels (4K, 16:9)
+• Instant download, nothing will be shipped
+• Moonlit Lake · Night Mountains · Dark Botanical · Dark Forest
+
+HOW TO USE
+1. After purchase, download the files from your Etsy account (Purchases and reviews).
+2. Open the SmartThings app on your phone, go to Art Mode and upload. Or copy the files to a USB stick and plug it into your TV.
+3. Set the mat to "none" for a full screen picture.
+
+Works on Samsung The Frame and any TV, monitor or digital frame with a 16:9 screen. You can also print them at 16:9 sizes for personal use.
+
+PLEASE NOTE
+• This is a digital product. No physical item will be shipped.
+• Colors may look slightly different on every screen.
+• For personal use only. Not for resale or commercial use.
+• The artwork is original and created by me, without AI.
+
+Thank you for visiting! KayaMade Studio
+
+**Alt text**
+| Görsel | Alt text |
+|---|---|
+| 1cover | Samsung Frame TV in a living room showing a moonlit lake at night |
+| 2set | Four moody Frame TV artworks: Moonlit Lake, Night Mountains, Dark Botanical and Dark Forest |
+| 3room | Frame TV on a dark green wall showing a dark botanical painting with a gold moon |
+| 4howto | Three steps: download, upload to your TV with SmartThings or USB, enjoy in full screen |
+
+---

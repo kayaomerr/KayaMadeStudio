@@ -11,7 +11,7 @@ import { ARTWORKS, ArtId, FH, FW, Painting } from "./FrameArt";
 const W = 2000;
 const H = 1500;
 
-type SetId = "winter" | "boho" | "love";
+type SetId = "winter" | "boho" | "love" | "spring" | "coastal" | "moody";
 export const SETS: Record<
   SetId,
   { name: string; arts: ArtId[]; wall: [string, string]; wall2: [string, string]; floor: string }
@@ -36,6 +36,27 @@ export const SETS: Record<
     wall: ["#EFE2DC", "#DCC7BF"],
     wall2: ["#E5DDD3", "#CFC3B5"],
     floor: "#B39A82",
+  },
+  spring: {
+    name: "Spring Floral",
+    arts: ["spring-tulips", "spring-meadow", "spring-vase", "spring-blossom"],
+    wall: ["#EEE8DE", "#DAD2C4"],
+    wall2: ["#DCE2D6", "#C3CCBC"],
+    floor: "#B49E85",
+  },
+  coastal: {
+    name: "Coastal",
+    arts: ["coastal-sunrise", "coastal-dunes", "coastal-sail", "coastal-waves"],
+    wall: ["#E9E6DF", "#D3CEC4"],
+    wall2: ["#D9DFE2", "#BEC8CD"],
+    floor: "#B8A285",
+  },
+  moody: {
+    name: "Moody",
+    arts: ["moody-moon", "moody-peaks", "moody-leaves", "moody-forest"],
+    wall: ["#D9D3C9", "#BDB5A8"],
+    wall2: ["#5E6B63", "#48544D"],
+    floor: "#8E7660",
   },
 };
 
